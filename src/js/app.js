@@ -44,15 +44,10 @@ const map = L.map("map").setView(
   CONFIG_ARGENTINA.zoomDefault
 );
 
-L.tileLayer(
-  "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG%3A3857@png/{z}/{x}/{-y}.png",
-  {
-    attribution:
-      '&copy; <a href="https://www.ign.gob.ar/">Instituto Geográfico Nacional (IGN)</a> | <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    tms: true,
-    maxZoom: 18,
-  }
-).addTo(map);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 19,
+}).addTo(map);
 
 const routeLayerGroup = L.layerGroup().addTo(map);
 const markerLayerGroup = L.layerGroup().addTo(map);
