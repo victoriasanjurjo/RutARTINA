@@ -1,4 +1,4 @@
-# RutaCosto AR
+# RutARTINA
 
 Aplicación web en **HTML, CSS y JavaScript Vanilla** para visualizar la mejor ruta entre dos puntos de **Argentina** (en auto estándar o motocicleta) y calcular el costo estimado en **combustible y peajes**.
 
