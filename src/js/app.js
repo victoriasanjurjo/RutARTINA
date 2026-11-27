@@ -1,5 +1,5 @@
 import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
-import { geocodePlace, fetchRoutes } from "./api.js";
+import { geocodePlace, fetchRoutes, fetchFuelPrices } from "./api.js";
 import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculator.js";
 
 const form = document.getElementById("route-form");
@@ -40,19 +40,31 @@ function updateVehicleSelection() {
 vehicleSelect.addEventListener("change", updateVehicleSelection);
 initVehicleSelector();
 
-function initFuelSelector() {
-  CONFIG_ARGENTINA.combustibles.forEach((comb) => {
+let activeFuels = CONFIG_ARGENTINA.combustibles;
+
+function renderFuelOptions(fuels) {
+  activeFuels = fuels;
+  fuelSelect.innerHTML = "";
+  activeFuels.forEach((comb) => {
     const option = document.createElement("option");
     option.value = comb.id;
     option.textContent = `${comb.petrolera} — ${comb.nombre} ($${comb.precio}/${comb.unidad})`;
     fuelSelect.appendChild(option);
   });
-  fuelSelect.value = "COMB-01";
+  fuelSelect.value = activeFuels[0]?.id || "";
   updateFuelSelection();
 }
 
+async function initFuelSelector() {
+  renderFuelOptions(CONFIG_ARGENTINA.combustibles);
+  const liveFuels = await fetchFuelPrices();
+  if (liveFuels && liveFuels.length > 0) {
+    renderFuelOptions(liveFuels);
+  }
+}
+
 function updateFuelSelection() {
-  const selected = CONFIG_ARGENTINA.combustibles.find((c) => c.id === fuelSelect.value);
+  const selected = activeFuels.find((c) => c.id === fuelSelect.value);
   if (!selected) return;
   fuelPriceInput.value = selected.precio;
   fuelPriceLabel.textContent = `Precio (ARS/${selected.unidad})`;

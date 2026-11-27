@@ -2,6 +2,48 @@ import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const OSRM_URL = "https://router.project-osrm.org/route/v1/driving";
+const ENERGIA_FUEL_URL =
+  "https://datos.energia.gob.ar/api/3/action/datastore_search?resource_id=80ac25de-a44a-4445-9215-090cf55cfda5&limit=100";
+
+/**
+ * Obtiene precios actualizados de combustibles desde el endpoint oficial de Datos Energía.
+ * Si falla la red o CORS, devuelve null para usar los valores locales de respaldo.
+ * @returns {Promise<Array<{id: string, petrolera: string, nombre: string, unidad: string, precio: number}>|null>}
+ */
+export async function fetchFuelPrices() {
+  try {
+    const response = await fetch(ENERGIA_FUEL_URL, { headers: { Accept: "application/json" } });
+    if (!response.ok) return null;
+
+    const data = await response.json();
+    const records = data?.result?.records;
+    if (!Array.isArray(records) || records.length === 0) return null;
+
+    const grouped = new Map();
+    records.forEach((rec) => {
+      const petrolera = (rec.empresabandera || rec.empresa || "Otra").trim();
+      const producto = (rec.producto || "").trim();
+      const precio = Number.parseFloat(rec.precio);
+      if (!producto || Number.isNaN(precio) || precio <= 0) return;
+
+      const key = `${petrolera}::${producto}`;
+      if (!grouped.has(key)) {
+        const unidad = producto.toUpperCase().includes("GNC") ? "m³" : "L";
+        grouped.set(key, {
+          id: key,
+          petrolera,
+          nombre: producto,
+          unidad,
+          precio: Math.round(precio),
+        });
+      }
+    });
+
+    return grouped.size > 0 ? Array.from(grouped.values()) : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Geocodifica una dirección o localidad en Argentina usando Nominatim (OSM).
