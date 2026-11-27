@@ -48,6 +48,14 @@ function initLandingInteractions() {
     });
   });
 
+  const backBtn = document.getElementById("back-to-landing");
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      appShell.hidden = true;
+      landingPage.hidden = false;
+    });
+  }
+
   const toggleBtns = document.querySelectorAll(".preview-toggle .toggle-btn");
   toggleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
