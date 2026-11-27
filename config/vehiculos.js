@@ -1,7 +1,7 @@
 // Generado desde config/vehiculos_argentina.db
 export const VEHICULOS_ARGENTINA = [
   {
-    "id": 40,
+    "id": 52,
     "tipo": "moto",
     "marca": "Bajaj",
     "modelo": "Rouser NS 200",
@@ -10,13 +10,22 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 42,
+    "id": 54,
     "tipo": "moto",
     "marca": "Benelli",
     "modelo": "TRK 502",
     "etiqueta": "Benelli TRK 502",
     "consumoRuta": 4.3,
     "factorPeaje": 0.5
+  },
+  {
+    "id": 39,
+    "tipo": "auto",
+    "marca": "Chevrolet",
+    "modelo": "Corsa",
+    "etiqueta": "Chevrolet Corsa",
+    "consumoRuta": 6.4,
+    "factorPeaje": 1.0
   },
   {
     "id": 8,
@@ -55,7 +64,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
-    "id": 31,
+    "id": 43,
     "tipo": "moto",
     "marca": "Corven",
     "modelo": "Energy 110",
@@ -64,12 +73,30 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
+    "id": 29,
+    "tipo": "auto",
+    "marca": "Fiat",
+    "modelo": "147",
+    "etiqueta": "Fiat 147",
+    "consumoRuta": 6.8,
+    "factorPeaje": 1.0
+  },
+  {
     "id": 1,
     "tipo": "auto",
     "marca": "Fiat",
     "modelo": "Cronos",
     "etiqueta": "Fiat Cronos",
     "consumoRuta": 5.6,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 30,
+    "tipo": "auto",
+    "marca": "Fiat",
+    "modelo": "Duna",
+    "etiqueta": "Fiat Duna",
+    "consumoRuta": 7.0,
     "factorPeaje": 1.0
   },
   {
@@ -100,12 +127,39 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
+    "id": 31,
+    "tipo": "auto",
+    "marca": "Fiat",
+    "modelo": "Uno",
+    "etiqueta": "Fiat Uno",
+    "consumoRuta": 6.5,
+    "factorPeaje": 1.0
+  },
+  {
     "id": 16,
     "tipo": "auto",
     "marca": "Ford",
     "modelo": "EcoSport",
     "etiqueta": "Ford EcoSport",
     "consumoRuta": 6.9,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 38,
+    "tipo": "auto",
+    "marca": "Ford",
+    "modelo": "Escort",
+    "etiqueta": "Ford Escort",
+    "consumoRuta": 7.2,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 37,
+    "tipo": "auto",
+    "marca": "Ford",
+    "modelo": "Falcon",
+    "etiqueta": "Ford Falcon",
+    "consumoRuta": 11.5,
     "factorPeaje": 1.0
   },
   {
@@ -136,7 +190,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
-    "id": 32,
+    "id": 44,
     "tipo": "moto",
     "marca": "Gilera",
     "modelo": "Smash 110",
@@ -145,7 +199,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 35,
+    "id": 47,
     "tipo": "moto",
     "marca": "Honda",
     "modelo": "GLH 150 Gaucha",
@@ -154,7 +208,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 29,
+    "id": 41,
     "tipo": "moto",
     "marca": "Honda",
     "modelo": "Wave 110S",
@@ -163,7 +217,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 36,
+    "id": 48,
     "tipo": "moto",
     "marca": "Honda",
     "modelo": "XR 150L",
@@ -172,7 +226,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 37,
+    "id": 49,
     "tipo": "moto",
     "marca": "Honda",
     "modelo": "XR 250 Tornado",
@@ -190,7 +244,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
-    "id": 33,
+    "id": 45,
     "tipo": "moto",
     "marca": "Keller",
     "modelo": "Crono Classic 110",
@@ -199,7 +253,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 30,
+    "id": 42,
     "tipo": "moto",
     "marca": "Motomel",
     "modelo": "B110",
@@ -226,12 +280,57 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
+    "id": 36,
+    "tipo": "auto",
+    "marca": "Peugeot",
+    "modelo": "206",
+    "etiqueta": "Peugeot 206",
+    "consumoRuta": 6.2,
+    "factorPeaje": 1.0
+  },
+  {
     "id": 2,
     "tipo": "auto",
     "marca": "Peugeot",
     "modelo": "208",
     "etiqueta": "Peugeot 208",
     "consumoRuta": 5.8,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 35,
+    "tipo": "auto",
+    "marca": "Peugeot",
+    "modelo": "504",
+    "etiqueta": "Peugeot 504",
+    "consumoRuta": 8.5,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 32,
+    "tipo": "auto",
+    "marca": "Renault",
+    "modelo": "12 (R12)",
+    "etiqueta": "Renault 12 (R12)",
+    "consumoRuta": 7.5,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 34,
+    "tipo": "auto",
+    "marca": "Renault",
+    "modelo": "19",
+    "etiqueta": "Renault 19",
+    "consumoRuta": 7.4,
+    "factorPeaje": 1.0
+  },
+  {
+    "id": 33,
+    "tipo": "auto",
+    "marca": "Renault",
+    "modelo": "9",
+    "etiqueta": "Renault 9",
+    "consumoRuta": 7.2,
     "factorPeaje": 1.0
   },
   {
@@ -271,7 +370,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
-    "id": 41,
+    "id": 53,
     "tipo": "moto",
     "marca": "Royal Enfield",
     "modelo": "Himalayan 411",
@@ -334,6 +433,15 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
+    "id": 40,
+    "tipo": "auto",
+    "marca": "Volkswagen",
+    "modelo": "Gol",
+    "etiqueta": "Volkswagen Gol",
+    "consumoRuta": 6.8,
+    "factorPeaje": 1.0
+  },
+  {
     "id": 4,
     "tipo": "auto",
     "marca": "Volkswagen",
@@ -352,7 +460,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
-    "id": 38,
+    "id": 50,
     "tipo": "moto",
     "marca": "Yamaha",
     "modelo": "FZ-S FI 150",
@@ -361,7 +469,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 39,
+    "id": 51,
     "tipo": "moto",
     "marca": "Yamaha",
     "modelo": "YBR 125",
@@ -370,7 +478,7 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
-    "id": 34,
+    "id": 46,
     "tipo": "moto",
     "marca": "Zanella",
     "modelo": "ZB 110",
