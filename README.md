@@ -1,6 +1,6 @@
 # Rutas Americanas
 
-Aplicación web en **HTML, CSS y JavaScript Vanilla** para visualizar la mejor ruta entre dos puntos de **Argentina** (en auto estándar o motocicleta) y calcular el costo estimado en **combustible y peajes**.
+Aplicación web en **HTML, CSS y JavaScript Vanilla** que sirve para visualizar las mejores rutas entre dos puntos en el mapa de América, calculando además el costo estimado en **combustible y peajes** según el tipo de vehículo.
 
 ## Características Principales
 - **Búsqueda de rutas en Argentina:** Geocodificación con Nominatim (OpenStreetMap) y cálculo de rutas alternativas con OSRM.
