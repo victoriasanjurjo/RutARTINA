@@ -27,21 +27,21 @@
     const mockRoute = { distance: 100000, duration: 3600, geometry: {} }; // 100 km, 60 min
 
     const autoResult = calculateRouteCosts(mockRoute, {
-      vehicleType: "auto",
-      consumptionPer100Km: 8.0,
-      fuelPricePerLiter: 1000,
+      vehicleType: "VEH-02",
+      consumptionPer100Km: 5.8,
+      fuelPricePerLiter: 2049,
     });
-    assert("Auto 100 km -> 8 L", autoResult.liters === 8);
-    assert("Auto 100 km -> Combustible $8000", autoResult.fuelCost === 8000);
-    assert("Auto 100 km -> Peaje $2200", autoResult.tollCost === 2200);
-    assert("Auto 100 km -> Total $10200", autoResult.totalCost === 10200);
+    assert("Auto Hatchback 100 km -> 5.8 L", autoResult.liters === 5.8);
+    assert("Auto Hatchback 100 km -> Combustible $11884", autoResult.fuelCost === 11884);
+    assert("Auto Hatchback 100 km -> Peaje $2200", autoResult.tollCost === 2200);
+    assert("Auto Hatchback 100 km -> Total $14084", autoResult.totalCost === 14084);
 
     const motoResult = calculateRouteCosts(mockRoute, {
-      vehicleType: "moto",
-      consumptionPer100Km: 3.5,
-      fuelPricePerLiter: 1000,
+      vehicleType: "VEH-14",
+      consumptionPer100Km: 2.1,
+      fuelPricePerLiter: 2049,
     });
-    assert("Moto 100 km -> Peaje 50% ($1100)", motoResult.tollCost === 1100);
+    assert("Moto Baja Cilindrada 100 km -> Peaje 50% ($1100)", motoResult.tollCost === 1100);
     assert("Duración 90 min -> 1 h 30 min", formatDuration(90) === "1 h 30 min");
   </script>
 </body>

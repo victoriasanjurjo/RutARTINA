@@ -88,7 +88,8 @@ body {
   color: var(--text-primary);
 }
 
-.field-group input {
+.field-group input,
+.field-group select {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border-color);
@@ -99,10 +100,16 @@ body {
   transition: border-color 0.15s ease;
 }
 
-.field-group input:focus {
+.field-group input:focus,
+.field-group select:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: var(--accent);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
 }
 
 .vehicle-selector {

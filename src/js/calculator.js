@@ -10,7 +10,7 @@ import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
  * @returns {object} Métricas y costos calculados.
  */
 export function calculateRouteCosts(route, { vehicleType, consumptionPer100Km, fuelPricePerLiter }) {
-  const vehicle = CONFIG_ARGENTINA.vehiculos[vehicleType] ?? CONFIG_ARGENTINA.vehiculos.auto;
+  const vehicle = CONFIG_ARGENTINA.vehiculos[vehicleType] ?? CONFIG_ARGENTINA.vehiculos["VEH-02"];
   const distanceKm = route.distance / 1000;
   const durationMinutes = Math.round(route.duration / 60);
 

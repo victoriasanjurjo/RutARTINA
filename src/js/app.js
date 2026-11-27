@@ -5,12 +5,38 @@ import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculato
 const form = document.getElementById("route-form");
 const originInput = document.getElementById("origin-input");
 const destinationInput = document.getElementById("destination-input");
+const vehicleSelect = document.getElementById("vehicle-select");
+const vehicleHint = document.getElementById("vehicle-hint");
 const consumptionInput = document.getElementById("consumption-input");
 const fuelPriceInput = document.getElementById("fuel-price-input");
 const calculateBtn = document.getElementById("calculate-btn");
 const statusMessage = document.getElementById("status-message");
 const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
+
+// Poblar selector de vehículos desde CONFIG_ARGENTINA
+function initVehicleSelector() {
+  Object.values(CONFIG_ARGENTINA.vehiculos).forEach((veh) => {
+    const option = document.createElement("option");
+    option.value = veh.id;
+    option.textContent = `${veh.nombre} (${veh.consumoRuta} L/100 km)`;
+    vehicleSelect.appendChild(option);
+  });
+  vehicleSelect.value = "VEH-02";
+  fuelPriceInput.value = CONFIG_ARGENTINA.precioNaftaSuperDefault;
+  updateVehicleSelection();
+}
+
+function updateVehicleSelection() {
+  const selected = CONFIG_ARGENTINA.vehiculos[vehicleSelect.value];
+  if (!selected) return;
+  consumptionInput.value = selected.consumoRuta.toFixed(1);
+  const peajeLabel = selected.factorPeaje < 1 ? "Peaje 50%" : "Peaje 100%";
+  vehicleHint.textContent = `${selected.modelos} · ${peajeLabel}`;
+}
+
+vehicleSelect.addEventListener("change", updateVehicleSelection);
+initVehicleSelector();
 
 // Inicializar mapa Leaflet
 const map = L.map("map").setView(
@@ -128,7 +154,7 @@ form.addEventListener("submit", async (event) => {
 
   const originQuery = originInput.value.trim();
   const destQuery = destinationInput.value.trim();
-  const vehicleType = form.querySelector('input[name="vehicle"]:checked')?.value || "auto";
+  const vehicleType = vehicleSelect.value || "VEH-02";
   const consumptionPer100Km = Number.parseFloat(consumptionInput.value);
   const fuelPricePerLiter = Number.parseFloat(fuelPriceInput.value);
 

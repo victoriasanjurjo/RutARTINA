@@ -52,29 +52,15 @@
           />
         </div>
 
-        <fieldset class="vehicle-selector">
-          <legend>Tipo de vehículo</legend>
-          <div class="radio-cards">
-            <label class="radio-card">
-              <input type="radio" name="vehicle" value="auto" checked />
-              <span class="radio-card-content">
-                <strong>Auto estándar</strong>
-                <small>~8.0 L/100 km · Peaje 100%</small>
-              </span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="vehicle" value="moto" />
-              <span class="radio-card-content">
-                <strong>Motocicleta</strong>
-                <small>~3.5 L/100 km · Peaje 50%</small>
-              </span>
-            </label>
-          </div>
-        </fieldset>
+        <div class="field-group">
+          <label for="vehicle-select">Tipo de vehículo</label>
+          <select id="vehicle-select" name="vehicle"></select>
+          <small id="vehicle-hint" class="field-hint"></small>
+        </div>
 
         <div class="params-grid">
           <div class="field-group">
-            <label for="consumption-input">Consumo (L/100 km)</label>
+            <label for="consumption-input">Consumo en ruta (L/100 km)</label>
             <input
               type="number"
               id="consumption-input"
@@ -82,19 +68,19 @@
               min="1"
               max="40"
               step="0.1"
-              value="8.0"
+              value="5.8"
               required
             />
           </div>
           <div class="field-group">
-            <label for="fuel-price-input">Combustible (ARS/L)</label>
+            <label for="fuel-price-input">Nafta Súper (ARS/L)</label>
             <input
               type="number"
               id="fuel-price-input"
               name="fuelPrice"
               min="100"
-              step="10"
-              value="1150"
+              step="1"
+              value="2049"
               required
             />
           </div>
