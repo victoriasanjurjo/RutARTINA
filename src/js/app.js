@@ -3,6 +3,8 @@ import { VEHICULOS_ARGENTINA } from "../../config/vehiculos.js";
 import { geocodePlace, fetchRoutes, fetchFuelPrices } from "./api.js";
 import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculator.js";
 
+const landingPage = document.getElementById("landing-page");
+const appShell = document.getElementById("app-shell");
 const form = document.getElementById("route-form");
 const originInput = document.getElementById("origin-input");
 const destinationInput = document.getElementById("destination-input");
@@ -17,6 +19,53 @@ const calculateBtn = document.getElementById("calculate-btn");
 const statusMessage = document.getElementById("status-message");
 const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
+
+const PREVIEW_MODES = {
+  auto: {
+    model: "Fiat Cronos 1.3",
+    consumption: "6.4 L/100 km",
+    fuel: "Nafta Súper · YPF",
+    total: "$ 104.850",
+    fuelCost: "$ 91.150 (44.5 L)",
+    tollCost: "$ 13.700 (100%)",
+  },
+  moto: {
+    model: "Honda CB 190R",
+    consumption: "2.8 L/100 km",
+    fuel: "Nafta Súper · YPF",
+    total: "$ 46.720",
+    fuelCost: "$ 39.870 (19.5 L)",
+    tollCost: "$ 6.850 (50%)",
+  },
+};
+
+function initLandingInteractions() {
+  document.querySelectorAll(".js-open-app").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      landingPage.hidden = true;
+      appShell.hidden = false;
+      setTimeout(() => map.invalidateSize(), 60);
+    });
+  });
+
+  const toggleBtns = document.querySelectorAll(".preview-toggle .toggle-btn");
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      toggleBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const data = PREVIEW_MODES[btn.dataset.mode];
+      if (!data) return;
+      document.getElementById("preview-model").textContent = data.model;
+      document.getElementById("preview-consumption").textContent = data.consumption;
+      document.getElementById("preview-fuel").textContent = data.fuel;
+      document.getElementById("preview-total").textContent = data.total;
+      document.getElementById("preview-fuel-cost").textContent = data.fuelCost;
+      document.getElementById("preview-toll-cost").textContent = data.tollCost;
+    });
+  });
+}
+
+initLandingInteractions();
 
 let selectedVehicle = VEHICULOS_ARGENTINA.find((v) => v.etiqueta === "Fiat Cronos") || VEHICULOS_ARGENTINA[0];
 

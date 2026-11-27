@@ -15,7 +15,140 @@
   <link rel="stylesheet" href="./src/css/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <section id="landing-page" class="landing-page" aria-label="Bienvenida a RutARTINA">
+    <nav class="landing-nav">
+      <div class="landing-nav-inner">
+        <a href="#landing-page" class="landing-logo">Rut<span>ARTINA</span></a>
+        <div class="landing-nav-links">
+          <a href="#funciones">Funciones</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <button type="button" class="btn-cta-primary js-open-app">Abrir Calculadora &rarr;</button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-section">
+      <div class="hero-content">
+        <span class="hero-badge">Cartografía Oficial IGN · Datos Energía en vivo</span>
+        <h1>Sabé exactamente cuánto sale <span>salir a la ruta</span> en Argentina.</h1>
+        <p class="hero-subtitle">
+          Calculá rutas alternativas entre cualquier punto del país, elegí entre 97 modelos reales de autos y motos y compará el gasto total en combustible y peajes al instante.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-cta-primary js-open-app">Calcular mi viaje ahora</button>
+          <a href="#como-funciona" class="btn-cta-outline">Ver cómo calcula</a>
+        </div>
+      </div>
+
+      <aside class="hero-preview-card" aria-label="Vista previa interactiva de cálculo">
+        <div class="preview-header">
+          <span class="preview-route">Buenos Aires &rarr; Córdoba Capital <span class="mono">(695 km)</span></span>
+          <div class="preview-toggle" role="group" aria-label="Simular tipo de vehículo">
+            <button type="button" class="toggle-btn is-active" data-mode="auto">Auto</button>
+            <button type="button" class="toggle-btn" data-mode="moto">Moto</button>
+          </div>
+        </div>
+        <div class="preview-vehicle-info">
+          <strong id="preview-model">Fiat Cronos 1.3</strong>
+          <span class="mono" id="preview-consumption">6.4 L/100 km</span>
+        </div>
+        <div class="preview-fuel-tag" id="preview-fuel">Nafta Súper · YPF</div>
+        <div class="preview-total-box">
+          <span>Costo total estimado</span>
+          <strong class="mono" id="preview-total">$ 104.850</strong>
+        </div>
+        <div class="preview-breakdown">
+          <div>
+            <span>Combustible</span>
+            <strong class="mono" id="preview-fuel-cost">$ 91.150 (44.5 L)</strong>
+          </div>
+          <div>
+            <span>Peajes est.</span>
+            <strong class="mono" id="preview-toll-cost">$ 13.700 (100%)</strong>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <section class="metrics-strip" aria-label="Métricas de la plataforma">
+      <div class="metric-item">
+        <strong class="mono">97</strong>
+        <span>Modelos de autos, utilitarios y motos</span>
+      </div>
+      <div class="metric-item">
+        <strong class="mono">5</strong>
+        <span>Tipos de combustible (incluye GNC)</span>
+      </div>
+      <div class="metric-item">
+        <strong class="mono">IGN</strong>
+        <span>Mapa base oficial Argenmap</span>
+      </div>
+      <div class="metric-item">
+        <strong class="mono">100%</strong>
+        <span>Gratis, directo y sin registro</span>
+      </div>
+    </section>
+
+    <section id="funciones" class="landing-section">
+      <h2>Tecnología pensada para la ruta argentina</h2>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-num mono">01</span>
+          <h3>Mapa interactivo oficial Argenmap</h3>
+          <p>Visualización con Leaflet sobre cartografía oficial del IGN, rutas alternativas con OSRM y geocodificación con Nominatim en español.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num mono">02</span>
+          <h3>Catálogo de los últimos 30 años</h3>
+          <p>Buscador con autocompletado de 97 modelos reales, consumo en ruta (L/100 km) y factor de peaje automático (100% autos / 50% motos).</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num mono">03</span>
+          <h3>Precios oficiales en tiempo real</h3>
+          <p>Conexión directa al endpoint de datos.energia.gob.ar por petrolera y tipo de combustible, con respaldo local editable en tarifas.js.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num mono">04</span>
+          <h3>Ranking por costo total del viaje</h3>
+          <p>Ordena automáticamente todas las rutas alternativas de menor a mayor gasto total sumando combustible y peajes estimados.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="landing-section">
+      <h2>¿Cómo funciona?</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num mono">Paso 01</span>
+          <h3>Marcá origen y destino</h3>
+          <p>Escribí las ciudades o puntos de partida y llegada dentro de Argentina.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num mono">Paso 02</span>
+          <h3>Elegí vehículo y surtidor</h3>
+          <p>Seleccioná tu auto o moto del catálogo y el combustible de tu petrolera.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num mono">Paso 03</span>
+          <h3>Compará y salí a la ruta</h3>
+          <p>Revisá el mapa, compará el costo total de cada alternativa y elegí la mejor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <h2>¿Listo para calcular tu próximo recorrido?</h2>
+      <p>Entrá a la calculadora y conocé el costo real antes de encender el motor.</p>
+      <button type="button" class="btn-cta-primary js-open-app">Abrir Calculadora &rarr;</button>
+    </section>
+
+    <footer class="landing-footer">
+      <p>RutARTINA · Desarrollado por Victoria Sanjurjo</p>
+      <p>Datos cartográficos: IGN (Argenmap) &amp; OSM · Precios: datos.energia.gob.ar</p>
+    </footer>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
     <aside class="sidebar" aria-label="Panel de planificación de ruta">
       <header class="app-header">
         <div class="brand">
