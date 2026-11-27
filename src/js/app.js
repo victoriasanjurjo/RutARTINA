@@ -18,7 +18,7 @@ const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
 
 const PAISES_AMERICA = [
-  { nombre: "Antigua y Barbuda", coords: [17.0608, -61.7964], zoom: 10 },
+  { nombre: "Antigua y Barbuda", coords: [17.0608, -61.7964], zoom: 10, bandera: "antigua_y_barbuda.svg" },
   { nombre: "Argentina", coords: [-34.6037, -58.3816], zoom: 5, bandera: "argentina.svg" },
   { nombre: "Aruba", coords: [12.5211, -69.9683], zoom: 11, bandera: "aruba.svg" },
   { nombre: "Bahamas", coords: [25.0343, -77.3963], zoom: 7, bandera: "bahamas.svg" },
