@@ -1,0 +1,9 @@
+# Logs y temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Dependencias o builds locales si se agregan a futuro
+node_modules/
+dist/
+.env

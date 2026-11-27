@@ -1,0 +1,172 @@
+import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
+import { geocodePlace, fetchRoutes } from "./api.js";
+import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculator.js";
+
+const form = document.getElementById("route-form");
+const originInput = document.getElementById("origin-input");
+const destinationInput = document.getElementById("destination-input");
+const consumptionInput = document.getElementById("consumption-input");
+const fuelPriceInput = document.getElementById("fuel-price-input");
+const calculateBtn = document.getElementById("calculate-btn");
+const statusMessage = document.getElementById("status-message");
+const resultsSection = document.getElementById("results-section");
+const routesList = document.getElementById("routes-list");
+
+// Inicializar mapa Leaflet
+const map = L.map("map").setView(
+  CONFIG_ARGENTINA.centroMapaDefault,
+  CONFIG_ARGENTINA.zoomDefault
+);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 19,
+}).addTo(map);
+
+const routeLayerGroup = L.layerGroup().addTo(map);
+const markerLayerGroup = L.layerGroup().addTo(map);
+let renderedPolylines = [];
+
+// Actualizar consumo sugerido al cambiar de vehículo
+form.querySelectorAll('input[name="vehicle"]').forEach((radio) => {
+  radio.addEventListener("change", (event) => {
+    const selected = CONFIG_ARGENTINA.vehiculos[event.target.value];
+    if (selected) {
+      consumptionInput.value = selected.consumoLitrosPor100Km.toFixed(1);
+    }
+  });
+});
+
+function setStatus(message, type = "info") {
+  if (!message) {
+    statusMessage.textContent = "";
+    statusMessage.className = "status-message";
+    return;
+  }
+  statusMessage.textContent = message;
+  statusMessage.className = `status-message is-visible is-${type}`;
+}
+
+function clearMapLayers() {
+  routeLayerGroup.clearLayers();
+  markerLayerGroup.clearLayers();
+  renderedPolylines = [];
+}
+
+function selectRoute(index) {
+  const cards = routesList.querySelectorAll(".route-card");
+  cards.forEach((card, idx) => {
+    card.classList.toggle("is-selected", idx === index);
+  });
+
+  renderedPolylines.forEach((layer, idx) => {
+    if (idx === index) {
+      layer.bringToFront();
+      map.fitBounds(layer.getBounds(), { padding: [40, 40] });
+    }
+  });
+}
+
+function renderResults(evaluatedRoutes) {
+  routesList.innerHTML = "";
+  resultsSection.hidden = false;
+
+  evaluatedRoutes.forEach((route, index) => {
+    const isBest = index === 0;
+    const card = document.createElement("article");
+    card.className = `route-card ${isBest ? "is-best is-selected" : ""}`;
+    card.tabIndex = 0;
+
+    card.innerHTML = `
+      <div class="route-card-header">
+        <span class="route-badge">${isBest ? "Mejor ruta" : `Alternativa ${index}`}</span>
+        <span class="route-total">${formatCurrency(route.totalCost)}</span>
+      </div>
+      <div class="route-metrics">
+        <span>Distancia: <strong>${route.distanceKm.toFixed(1)} km</strong></span>
+        <span>Tiempo: <strong>${formatDuration(route.durationMinutes)}</strong></span>
+        <span>Combustible: <strong>${formatCurrency(route.fuelCost)}</strong> (${route.liters.toFixed(1)} L)</span>
+        <span>Peajes est.: <strong>${formatCurrency(route.tollCost)}</strong></span>
+      </div>
+    `;
+
+    card.addEventListener("click", () => selectRoute(index));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectRoute(index);
+      }
+    });
+
+    routesList.appendChild(card);
+
+    // Dibujar en el mapa (las alternativas primero, la mejor al frente)
+    const polyline = L.geoJSON(route.geometry, {
+      style: {
+        color: isBest ? "#059669" : "#64748b",
+        weight: isBest ? 6 : 4,
+        opacity: isBest ? 0.95 : 0.65,
+      },
+    }).addTo(routeLayerGroup);
+
+    renderedPolylines.push(polyline);
+  });
+
+  if (renderedPolylines.length > 0) {
+    renderedPolylines[0].bringToFront();
+    map.fitBounds(renderedPolylines[0].getBounds(), { padding: [40, 40] });
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const originQuery = originInput.value.trim();
+  const destQuery = destinationInput.value.trim();
+  const vehicleType = form.querySelector('input[name="vehicle"]:checked')?.value || "auto";
+  const consumptionPer100Km = Number.parseFloat(consumptionInput.value);
+  const fuelPricePerLiter = Number.parseFloat(fuelPriceInput.value);
+
+  if (!originQuery || !destQuery) {
+    setStatus("Por favor, ingresa un origen y un destino.", "error");
+    return;
+  }
+
+  if (Number.isNaN(consumptionPer100Km) || consumptionPer100Km <= 0 || Number.isNaN(fuelPricePerLiter) || fuelPricePerLiter <= 0) {
+    setStatus("Verifica que el consumo y el precio del combustible sean mayores a 0.", "error");
+    return;
+  }
+
+  calculateBtn.disabled = true;
+  resultsSection.hidden = true;
+  clearMapLayers();
+  setStatus("Buscando ubicaciones y calculando rutas...", "info");
+
+  try {
+    const [origin, destination] = await Promise.all([
+      geocodePlace(originQuery),
+      geocodePlace(destQuery),
+    ]);
+
+    L.marker([origin.lat, origin.lon]).addTo(markerLayerGroup).bindPopup(`<strong>Origen:</strong> ${origin.displayName}`);
+    L.marker([destination.lat, destination.lon]).addTo(markerLayerGroup).bindPopup(`<strong>Destino:</strong> ${destination.displayName}`);
+
+    const rawRoutes = await fetchRoutes(origin, destination);
+    const evaluatedRoutes = rawRoutes
+      .map((route) =>
+        calculateRouteCosts(route, {
+          vehicleType,
+          consumptionPer100Km,
+          fuelPricePerLiter,
+        })
+      )
+      .sort((a, b) => a.totalCost - b.totalCost);
+
+    setStatus("");
+    renderResults(evaluatedRoutes);
+  } catch (error) {
+    setStatus(error.message || "Ocurrió un error al calcular la ruta.", "error");
+  } finally {
+    calculateBtn.disabled = false;
+  }
+});

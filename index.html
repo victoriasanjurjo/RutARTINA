@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RutaCosto AR — Calculadora de Rutas, Combustible y Peajes</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Panel de planificación de ruta">
+      <header class="app-header">
+        <div class="brand">
+          <img src="./assets/favicon.svg" alt="" class="brand-icon" width="32" height="32" />
+          <div>
+            <h1>RutaCosto AR</h1>
+            <p class="subtitle">Rutas, combustible y peajes en Argentina</p>
+          </div>
+        </div>
+      </header>
+
+      <form id="route-form" class="route-form" novalidate>
+        <div class="field-group">
+          <label for="origin-input">Origen</label>
+          <input
+            type="text"
+            id="origin-input"
+            name="origin"
+            placeholder="Ej: Buenos Aires, CABA"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="destination-input">Destino</label>
+          <input
+            type="text"
+            id="destination-input"
+            name="destination"
+            placeholder="Ej: Córdoba, Argentina"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <fieldset class="vehicle-selector">
+          <legend>Tipo de vehículo</legend>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="vehicle" value="auto" checked />
+              <span class="radio-card-content">
+                <strong>Auto estándar</strong>
+                <small>~8.0 L/100 km · Peaje 100%</small>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="vehicle" value="moto" />
+              <span class="radio-card-content">
+                <strong>Motocicleta</strong>
+                <small>~3.5 L/100 km · Peaje 50%</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="params-grid">
+          <div class="field-group">
+            <label for="consumption-input">Consumo (L/100 km)</label>
+            <input
+              type="number"
+              id="consumption-input"
+              name="consumption"
+              min="1"
+              max="40"
+              step="0.1"
+              value="8.0"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="fuel-price-input">Combustible (ARS/L)</label>
+            <input
+              type="number"
+              id="fuel-price-input"
+              name="fuelPrice"
+              min="100"
+              step="10"
+              value="1150"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" id="calculate-btn" class="btn-primary">
+          Calcular mejor ruta y costos
+        </button>
+      </form>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+      <section id="results-section" class="results-section" hidden aria-label="Resultados de rutas">
+        <h2>Rutas encontradas</h2>
+        <div id="routes-list" class="routes-list"></div>
+      </section>
+    </aside>
+
+    <main class="map-container" aria-label="Mapa interactivo de rutas">
+      <div id="map"></div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>

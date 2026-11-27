@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pruebas Unitarias — RutaCosto AR</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; background: #f8fafc; }
+    .pass { color: #059669; font-weight: 600; }
+    .fail { color: #b91c1c; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas de Cálculo de Rutas</h1>
+  <ul id="test-results"></ul>
+
+  <script type="module">
+    import { calculateRouteCosts, formatDuration } from "../src/js/calculator.js";
+
+    const resultsEl = document.getElementById("test-results");
+    function assert(name, condition) {
+      const li = document.createElement("li");
+      li.className = condition ? "pass" : "fail";
+      li.textContent = `${condition ? "PASS" : "FAIL"}: ${name}`;
+      resultsEl.appendChild(li);
+    }
+
+    const mockRoute = { distance: 100000, duration: 3600, geometry: {} }; // 100 km, 60 min
+
+    const autoResult = calculateRouteCosts(mockRoute, {
+      vehicleType: "auto",
+      consumptionPer100Km: 8.0,
+      fuelPricePerLiter: 1000,
+    });
+    assert("Auto 100 km -> 8 L", autoResult.liters === 8);
+    assert("Auto 100 km -> Combustible $8000", autoResult.fuelCost === 8000);
+    assert("Auto 100 km -> Peaje $2200", autoResult.tollCost === 2200);
+    assert("Auto 100 km -> Total $10200", autoResult.totalCost === 10200);
+
+    const motoResult = calculateRouteCosts(mockRoute, {
+      vehicleType: "moto",
+      consumptionPer100Km: 3.5,
+      fuelPricePerLiter: 1000,
+    });
+    assert("Moto 100 km -> Peaje 50% ($1100)", motoResult.tollCost === 1100);
+    assert("Duración 90 min -> 1 h 30 min", formatDuration(90) === "1 h 30 min");
+  </script>
+</body>
+</html>
