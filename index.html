@@ -15,7 +15,18 @@
   <link rel="stylesheet" href="./src/css/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <section id="landing-page" class="landing-page" aria-label="Selección de país">
+    <div class="landing-card">
+      <div class="landing-brand">
+        <img src="./assets/favicon.svg" alt="" width="40" height="40" />
+        <h1>Rutas Americanas</h1>
+      </div>
+      <h2 class="landing-question">¿Desde dónde nos estás visitando?</h2>
+      <div id="countries-grid" class="countries-grid"></div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
     <aside class="sidebar" aria-label="Panel de planificación de ruta">
       <header class="app-header">
         <div class="brand">

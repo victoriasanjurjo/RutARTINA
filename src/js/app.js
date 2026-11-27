@@ -2,6 +2,9 @@ import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
 import { geocodePlace, fetchRoutes } from "./api.js";
 import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculator.js";
 
+const landingPage = document.getElementById("landing-page");
+const countriesGrid = document.getElementById("countries-grid");
+const appShell = document.getElementById("app-shell");
 const form = document.getElementById("route-form");
 const originInput = document.getElementById("origin-input");
 const destinationInput = document.getElementById("destination-input");
@@ -13,6 +16,47 @@ const calculateBtn = document.getElementById("calculate-btn");
 const statusMessage = document.getElementById("status-message");
 const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
+
+const PAISES_AMERICA = [
+  { nombre: "Argentina", coords: [-34.6037, -58.3816], zoom: 5 },
+  { nombre: "Belice", coords: [17.1899, -88.4976], zoom: 8 },
+  { nombre: "Bolivia", coords: [-16.2902, -63.5887], zoom: 6 },
+  { nombre: "Brasil", coords: [-14.235, -51.9253], zoom: 4 },
+  { nombre: "Canadá", coords: [56.1304, -106.3468], zoom: 4 },
+  { nombre: "Chile", coords: [-35.6751, -71.543], zoom: 5 },
+  { nombre: "Colombia", coords: [4.5709, -74.2973], zoom: 6 },
+  { nombre: "Costa Rica", coords: [9.7489, -83.7534], zoom: 7 },
+  { nombre: "Ecuador", coords: [-1.8312, -78.1834], zoom: 6 },
+  { nombre: "El Salvador", coords: [13.7942, -88.8965], zoom: 8 },
+  { nombre: "Estados Unidos", coords: [37.0902, -95.7129], zoom: 4 },
+  { nombre: "Guatemala", coords: [15.7835, -90.2308], zoom: 7 },
+  { nombre: "Honduras", coords: [15.2, -86.2419], zoom: 7 },
+  { nombre: "México", coords: [23.6345, -102.5528], zoom: 5 },
+  { nombre: "Nicaragua", coords: [12.8654, -85.2072], zoom: 7 },
+  { nombre: "Panamá", coords: [8.538, -80.7821], zoom: 7 },
+  { nombre: "Paraguay", coords: [-23.4425, -58.4438], zoom: 6 },
+  { nombre: "Perú", coords: [-9.19, -75.0152], zoom: 5 },
+  { nombre: "Uruguay", coords: [-32.5228, -55.7658], zoom: 7 },
+  { nombre: "Venezuela", coords: [6.4238, -66.5897], zoom: 6 },
+];
+
+function initLandingPage() {
+  PAISES_AMERICA.forEach((pais) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "country-btn";
+    btn.textContent = pais.nombre;
+    btn.addEventListener("click", () => {
+      landingPage.hidden = true;
+      appShell.hidden = false;
+      map.setView(pais.coords, pais.zoom);
+      setTimeout(() => map.invalidateSize(), 50);
+    });
+    countriesGrid.appendChild(btn);
+  });
+}
+
+initLandingPage();
 
 // Poblar selector de vehículos desde CONFIG_ARGENTINA
 function initVehicleSelector() {
