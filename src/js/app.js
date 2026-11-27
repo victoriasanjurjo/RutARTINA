@@ -47,7 +47,7 @@ const PAISES_AMERICA = [
   { nombre: "Perú", coords: [-9.19, -75.0152], zoom: 5, bandera: "peru.svg" },
   { nombre: "Puerto Rico", coords: [18.2208, -66.5901], zoom: 9, bandera: "puerto_rico.svg" },
   { nombre: "República Dominicana", coords: [18.7357, -70.1627], zoom: 8, bandera: "republica_dominicana.svg" },
-  { nombre: "Trinidad y Tobago", coords: [10.6918, -61.2225], zoom: 9 },
+  { nombre: "Trinidad y Tobago", coords: [10.6918, -61.2225], zoom: 9, bandera: "trinidad_y_tobago.svg" },
   { nombre: "Uruguay", coords: [-32.5228, -55.7658], zoom: 7, bandera: "uruguay.svg" },
   { nombre: "Venezuela", coords: [6.4238, -66.5897], zoom: 6, bandera: "venezuela.svg" },
 ];
