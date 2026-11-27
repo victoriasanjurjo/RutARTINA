@@ -36,6 +36,7 @@ const PAISES_AMERICA = [
   { nombre: "Estados Unidos", coords: [37.0902, -95.7129], zoom: 4 },
   { nombre: "Granada", coords: [12.1165, -61.679], zoom: 11 },
   { nombre: "Guatemala", coords: [15.7835, -90.2308], zoom: 7 },
+  { nombre: "Guyana", coords: [4.8604, -58.9302], zoom: 7 },
   { nombre: "Haití", coords: [18.9712, -72.2852], zoom: 8 },
   { nombre: "Honduras", coords: [15.2, -86.2419], zoom: 7 },
   { nombre: "Jamaica", coords: [18.1096, -77.2975], zoom: 9 },
