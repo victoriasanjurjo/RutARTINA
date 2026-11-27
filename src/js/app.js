@@ -19,37 +19,37 @@ const routesList = document.getElementById("routes-list");
 
 const PAISES_AMERICA = [
   { nombre: "Antigua y Barbuda", coords: [17.0608, -61.7964], zoom: 10 },
-  { nombre: "Argentina", coords: [-34.6037, -58.3816], zoom: 5 },
-  { nombre: "Aruba", coords: [12.5211, -69.9683], zoom: 11 },
-  { nombre: "Bahamas", coords: [25.0343, -77.3963], zoom: 7 },
-  { nombre: "Barbados", coords: [13.1939, -59.5432], zoom: 11 },
-  { nombre: "Belice", coords: [17.1899, -88.4976], zoom: 8 },
-  { nombre: "Bolivia", coords: [-16.2902, -63.5887], zoom: 6 },
-  { nombre: "Brasil", coords: [-14.235, -51.9253], zoom: 4 },
-  { nombre: "Canadá", coords: [56.1304, -106.3468], zoom: 4 },
-  { nombre: "Chile", coords: [-35.6751, -71.543], zoom: 5 },
-  { nombre: "Colombia", coords: [4.5709, -74.2973], zoom: 6 },
-  { nombre: "Costa Rica", coords: [9.7489, -83.7534], zoom: 7 },
-  { nombre: "Cuba", coords: [21.5218, -77.7812], zoom: 6 },
-  { nombre: "Ecuador", coords: [-1.8312, -78.1834], zoom: 6 },
-  { nombre: "El Salvador", coords: [13.7942, -88.8965], zoom: 8 },
-  { nombre: "Estados Unidos", coords: [37.0902, -95.7129], zoom: 4 },
-  { nombre: "Granada", coords: [12.1165, -61.679], zoom: 11 },
-  { nombre: "Guatemala", coords: [15.7835, -90.2308], zoom: 7 },
-  { nombre: "Guyana", coords: [4.8604, -58.9302], zoom: 7 },
-  { nombre: "Haití", coords: [18.9712, -72.2852], zoom: 8 },
-  { nombre: "Honduras", coords: [15.2, -86.2419], zoom: 7 },
-  { nombre: "Jamaica", coords: [18.1096, -77.2975], zoom: 9 },
-  { nombre: "México", coords: [23.6345, -102.5528], zoom: 5 },
-  { nombre: "Nicaragua", coords: [12.8654, -85.2072], zoom: 7 },
-  { nombre: "Panamá", coords: [8.538, -80.7821], zoom: 7 },
-  { nombre: "Paraguay", coords: [-23.4425, -58.4438], zoom: 6 },
-  { nombre: "Perú", coords: [-9.19, -75.0152], zoom: 5 },
-  { nombre: "Puerto Rico", coords: [18.2208, -66.5901], zoom: 9 },
-  { nombre: "República Dominicana", coords: [18.7357, -70.1627], zoom: 8 },
+  { nombre: "Argentina", coords: [-34.6037, -58.3816], zoom: 5, bandera: "argentina.svg" },
+  { nombre: "Aruba", coords: [12.5211, -69.9683], zoom: 11, bandera: "aruba.svg" },
+  { nombre: "Bahamas", coords: [25.0343, -77.3963], zoom: 7, bandera: "bahamas.svg" },
+  { nombre: "Barbados", coords: [13.1939, -59.5432], zoom: 11, bandera: "barbados.svg" },
+  { nombre: "Belice", coords: [17.1899, -88.4976], zoom: 8, bandera: "belice.svg" },
+  { nombre: "Bolivia", coords: [-16.2902, -63.5887], zoom: 6, bandera: "bolivia.svg" },
+  { nombre: "Brasil", coords: [-14.235, -51.9253], zoom: 4, bandera: "brasil.svg" },
+  { nombre: "Canadá", coords: [56.1304, -106.3468], zoom: 4, bandera: "canada.svg" },
+  { nombre: "Chile", coords: [-35.6751, -71.543], zoom: 5, bandera: "chile.svg" },
+  { nombre: "Colombia", coords: [4.5709, -74.2973], zoom: 6, bandera: "colombia.svg" },
+  { nombre: "Costa Rica", coords: [9.7489, -83.7534], zoom: 7, bandera: "costa_rica.svg" },
+  { nombre: "Cuba", coords: [21.5218, -77.7812], zoom: 6, bandera: "cuba.svg" },
+  { nombre: "Ecuador", coords: [-1.8312, -78.1834], zoom: 6, bandera: "ecuador.svg" },
+  { nombre: "El Salvador", coords: [13.7942, -88.8965], zoom: 8, bandera: "el_salvador.svg" },
+  { nombre: "Estados Unidos", coords: [37.0902, -95.7129], zoom: 4, bandera: "estados_unidos.svg" },
+  { nombre: "Granada", coords: [12.1165, -61.679], zoom: 11, bandera: "granada.svg" },
+  { nombre: "Guatemala", coords: [15.7835, -90.2308], zoom: 7, bandera: "guatemala.svg" },
+  { nombre: "Guyana", coords: [4.8604, -58.9302], zoom: 7, bandera: "guyana.svg" },
+  { nombre: "Haití", coords: [18.9712, -72.2852], zoom: 8, bandera: "haiti.svg" },
+  { nombre: "Honduras", coords: [15.2, -86.2419], zoom: 7, bandera: "honduras.svg" },
+  { nombre: "Jamaica", coords: [18.1096, -77.2975], zoom: 9, bandera: "jamaica.svg" },
+  { nombre: "México", coords: [23.6345, -102.5528], zoom: 5, bandera: "mexico.svg" },
+  { nombre: "Nicaragua", coords: [12.8654, -85.2072], zoom: 7, bandera: "nicaragua.svg" },
+  { nombre: "Panamá", coords: [8.538, -80.7821], zoom: 7, bandera: "panama.svg" },
+  { nombre: "Paraguay", coords: [-23.4425, -58.4438], zoom: 6, bandera: "paraguay.svg" },
+  { nombre: "Perú", coords: [-9.19, -75.0152], zoom: 5, bandera: "peru.svg" },
+  { nombre: "Puerto Rico", coords: [18.2208, -66.5901], zoom: 9, bandera: "puerto_rico.svg" },
+  { nombre: "República Dominicana", coords: [18.7357, -70.1627], zoom: 8, bandera: "republica_dominicana.svg" },
   { nombre: "Trinidad y Tobago", coords: [10.6918, -61.2225], zoom: 9 },
-  { nombre: "Uruguay", coords: [-32.5228, -55.7658], zoom: 7 },
-  { nombre: "Venezuela", coords: [6.4238, -66.5897], zoom: 6 },
+  { nombre: "Uruguay", coords: [-32.5228, -55.7658], zoom: 7, bandera: "uruguay.svg" },
+  { nombre: "Venezuela", coords: [6.4238, -66.5897], zoom: 6, bandera: "venezuela.svg" },
 ];
 
 function initLandingPage() {
@@ -57,7 +57,19 @@ function initLandingPage() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "country-btn";
-    btn.textContent = pais.nombre;
+
+    if (pais.bandera) {
+      const img = document.createElement("img");
+      img.src = `./assets/paises/${pais.bandera}`;
+      img.alt = "";
+      img.className = "country-flag";
+      btn.appendChild(img);
+    }
+
+    const span = document.createElement("span");
+    span.textContent = pais.nombre;
+    btn.appendChild(span);
+
     btn.addEventListener("click", () => {
       landingPage.hidden = true;
       appShell.hidden = false;

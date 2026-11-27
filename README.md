@@ -1,4 +1,4 @@
-# Rutas Americanas
+# Rutas de Nuestro Mundo
 
 Aplicación web en **HTML, CSS y JavaScript Vanilla** que sirve para visualizar las mejores rutas entre dos puntos en el mapa de América, calculando además el costo estimado en **combustible y peajes** según el tipo de vehículo.
 
