@@ -13,6 +13,7 @@ export async function geocodePlace(query) {
     q: query,
     format: "json",
     limit: "1",
+    countrycodes: CONFIG_ARGENTINA.paisCodigo,
   });
 
   const response = await fetch(`${NOMINATIM_URL}?${params.toString()}`, {

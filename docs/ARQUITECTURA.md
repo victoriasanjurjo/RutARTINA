@@ -1,4 +1,4 @@
-# Arquitectura y Decisiones Técnicas — Rutas de Nuestro Mundo
+# Arquitectura y Decisiones Técnicas — RutARTINA
 
 ## 1. Stack Tecnológico
 - **HTML5, CSS3 y JavaScript Vanilla (ES Modules):** Se eligió no usar frameworks ni bundlers para mantener la aplicación ligera, fácil de entender y sin pasos de compilación.
