@@ -177,6 +177,10 @@ body {
   gap: 0.65rem;
 }
 
+.params-grid .field-group input {
+  margin-top: auto;
+}
+
 .btn-primary {
   padding: 0.75rem 1rem;
   background: var(--accent);
