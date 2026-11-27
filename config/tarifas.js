@@ -155,6 +155,32 @@ export const CONFIG_ARGENTINA = {
   },
 
   /**
+   * Catálogo de combustibles según Precios_Combustibles_Argentina_2026.csv.
+   */
+  combustibles: [
+    { id: "COMB-01", petrolera: "YPF", tipo: "Nafta Súper", nombre: "Súper (Grado 2)", unidad: "L", precio: 2049 },
+    { id: "COMB-02", petrolera: "YPF", tipo: "Nafta Premium", nombre: "Infinia (Grado 3)", unidad: "L", precio: 2246 },
+    { id: "COMB-03", petrolera: "YPF", tipo: "Gasoil Común", nombre: "Diesel 500 (Grado 2)", unidad: "L", precio: 2199 },
+    { id: "COMB-04", petrolera: "YPF", tipo: "Gasoil Premium", nombre: "Infinia Diesel (Grado 3)", unidad: "L", precio: 2379 },
+    { id: "COMB-05", petrolera: "YPF", tipo: "GNC", nombre: "Gas Natural Comprimido", unidad: "m³", precio: 835 },
+    { id: "COMB-06", petrolera: "Shell", tipo: "Nafta Súper", nombre: "Shell Súper", unidad: "L", precio: 2161 },
+    { id: "COMB-07", petrolera: "Shell", tipo: "Nafta Premium", nombre: "Shell V-Power Nafta", unidad: "L", precio: 2436 },
+    { id: "COMB-08", petrolera: "Shell", tipo: "Gasoil Común", nombre: "Shell Evolux Diesel", unidad: "L", precio: 2282 },
+    { id: "COMB-09", petrolera: "Shell", tipo: "Gasoil Premium", nombre: "Shell V-Power Diesel", unidad: "L", precio: 2537 },
+    { id: "COMB-10", petrolera: "Shell", tipo: "GNC", nombre: "Gas Natural Comprimido", unidad: "m³", precio: 830 },
+    { id: "COMB-11", petrolera: "Axion Energy", tipo: "Nafta Súper", nombre: "Axion Súper", unidad: "L", precio: 2117 },
+    { id: "COMB-12", petrolera: "Axion Energy", tipo: "Nafta Premium", nombre: "Quantium Nafta", unidad: "L", precio: 2383 },
+    { id: "COMB-13", petrolera: "Axion Energy", tipo: "Gasoil Común", nombre: "Axion Diesel X10", unidad: "L", precio: 2297 },
+    { id: "COMB-14", petrolera: "Axion Energy", tipo: "Gasoil Premium", nombre: "Quantium Diesel X10", unidad: "L", precio: 2513 },
+    { id: "COMB-15", petrolera: "Axion Energy", tipo: "GNC", nombre: "Gas Natural Comprimido", unidad: "m³", precio: 862 },
+    { id: "COMB-16", petrolera: "Puma Energy", tipo: "Nafta Súper", nombre: "Puma Súper", unidad: "L", precio: 2059 },
+    { id: "COMB-17", petrolera: "Puma Energy", tipo: "Nafta Premium", nombre: "Max Premium", unidad: "L", precio: 2310 },
+    { id: "COMB-18", petrolera: "Puma Energy", tipo: "Gasoil Común", nombre: "Puma Diesel", unidad: "L", precio: 2227 },
+    { id: "COMB-19", petrolera: "Puma Energy", tipo: "Gasoil Premium", nombre: "Ion Puma Diesel", unidad: "L", precio: 2447 },
+    { id: "COMB-20", petrolera: "Puma Energy", tipo: "GNC", nombre: "Gas Natural Comprimido", unidad: "m³", precio: 855 },
+  ],
+
+  /**
    * Parámetros de estimación automática de peajes por distancia/autopista.
    */
   peajes: {

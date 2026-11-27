@@ -7,6 +7,8 @@ const originInput = document.getElementById("origin-input");
 const destinationInput = document.getElementById("destination-input");
 const vehicleSelect = document.getElementById("vehicle-select");
 const vehicleHint = document.getElementById("vehicle-hint");
+const fuelSelect = document.getElementById("fuel-select");
+const fuelPriceLabel = document.getElementById("fuel-price-label");
 const consumptionInput = document.getElementById("consumption-input");
 const fuelPriceInput = document.getElementById("fuel-price-input");
 const calculateBtn = document.getElementById("calculate-btn");
@@ -37,6 +39,27 @@ function updateVehicleSelection() {
 
 vehicleSelect.addEventListener("change", updateVehicleSelection);
 initVehicleSelector();
+
+function initFuelSelector() {
+  CONFIG_ARGENTINA.combustibles.forEach((comb) => {
+    const option = document.createElement("option");
+    option.value = comb.id;
+    option.textContent = `${comb.petrolera} — ${comb.nombre} ($${comb.precio}/${comb.unidad})`;
+    fuelSelect.appendChild(option);
+  });
+  fuelSelect.value = "COMB-01";
+  updateFuelSelection();
+}
+
+function updateFuelSelection() {
+  const selected = CONFIG_ARGENTINA.combustibles.find((c) => c.id === fuelSelect.value);
+  if (!selected) return;
+  fuelPriceInput.value = selected.precio;
+  fuelPriceLabel.textContent = `Precio (ARS/${selected.unidad})`;
+}
+
+fuelSelect.addEventListener("change", updateFuelSelection);
+initFuelSelector();
 
 // Inicializar mapa Leaflet
 const map = L.map("map").setView(
