@@ -85,6 +85,25 @@ VEHICULOS = [
     ("moto", "Bajaj", "Rouser NS 200", 3.1, 0.5),
     ("moto", "Royal Enfield", "Himalayan 411", 3.8, 0.5),
     ("moto", "Benelli", "TRK 502", 4.3, 0.5),
+    # Motos históricas y más vendidas de los últimos 30 años en Argentina
+    ("moto", "Honda", "CG 150 Titan", 2.4, 0.5),
+    ("moto", "Honda", "Biz 125", 2.1, 0.5),
+    ("moto", "Honda", "CB 190R", 2.6, 0.5),
+    ("moto", "Honda", "CBX 250 Twister", 3.3, 0.5),
+    ("moto", "Honda", "XR 125L", 2.5, 0.5),
+    ("moto", "Yamaha", "Crypton 110", 2.0, 0.5),
+    ("moto", "Yamaha", "XTZ 125", 2.5, 0.5),
+    ("moto", "Yamaha", "XTZ 250", 3.4, 0.5),
+    ("moto", "Yamaha", "FZ16", 2.4, 0.5),
+    ("moto", "Suzuki", "AX 100", 2.5, 0.5),
+    ("moto", "Suzuki", "GN 125", 2.3, 0.5),
+    ("moto", "Suzuki", "EN 125", 2.3, 0.5),
+    ("moto", "Motomel", "Skua 150", 2.6, 0.5),
+    ("moto", "Corven", "Triax 150", 2.6, 0.5),
+    ("moto", "Zanella", "RX 150", 2.5, 0.5),
+    ("moto", "Guerrero", "Trip 110", 2.1, 0.5),
+    ("moto", "Bajaj", "Rouser 135", 2.2, 0.5),
+    ("moto", "Bajaj", "Dominar 400", 3.8, 0.5),
 ]
 
 db_path = os.path.join("config", "vehiculos_argentina.db")

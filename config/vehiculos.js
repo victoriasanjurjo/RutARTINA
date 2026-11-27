@@ -1,6 +1,24 @@
 // Generado desde config/vehiculos_argentina.db
 export const VEHICULOS_ARGENTINA = [
   {
+    "id": 97,
+    "tipo": "moto",
+    "marca": "Bajaj",
+    "modelo": "Dominar 400",
+    "etiqueta": "Bajaj Dominar 400",
+    "consumoRuta": 3.8,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 96,
+    "tipo": "moto",
+    "marca": "Bajaj",
+    "modelo": "Rouser 135",
+    "etiqueta": "Bajaj Rouser 135",
+    "consumoRuta": 2.2,
+    "factorPeaje": 0.5
+  },
+  {
     "id": 77,
     "tipo": "moto",
     "marca": "Bajaj",
@@ -124,6 +142,15 @@ export const VEHICULOS_ARGENTINA = [
     "modelo": "Energy 110",
     "etiqueta": "Corven Energy 110",
     "consumoRuta": 2.1,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 93,
+    "tipo": "moto",
+    "marca": "Corven",
+    "modelo": "Triax 150",
+    "etiqueta": "Corven Triax 150",
+    "consumoRuta": 2.6,
     "factorPeaje": 0.5
   },
   {
@@ -289,6 +316,51 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
+    "id": 95,
+    "tipo": "moto",
+    "marca": "Guerrero",
+    "modelo": "Trip 110",
+    "etiqueta": "Guerrero Trip 110",
+    "consumoRuta": 2.1,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 81,
+    "tipo": "moto",
+    "marca": "Honda",
+    "modelo": "Biz 125",
+    "etiqueta": "Honda Biz 125",
+    "consumoRuta": 2.1,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 82,
+    "tipo": "moto",
+    "marca": "Honda",
+    "modelo": "CB 190R",
+    "etiqueta": "Honda CB 190R",
+    "consumoRuta": 2.6,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 83,
+    "tipo": "moto",
+    "marca": "Honda",
+    "modelo": "CBX 250 Twister",
+    "etiqueta": "Honda CBX 250 Twister",
+    "consumoRuta": 3.3,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 80,
+    "tipo": "moto",
+    "marca": "Honda",
+    "modelo": "CG 150 Titan",
+    "etiqueta": "Honda CG 150 Titan",
+    "consumoRuta": 2.4,
+    "factorPeaje": 0.5
+  },
+  {
     "id": 63,
     "tipo": "auto",
     "marca": "Honda",
@@ -334,6 +406,15 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
+    "id": 84,
+    "tipo": "moto",
+    "marca": "Honda",
+    "modelo": "XR 125L",
+    "etiqueta": "Honda XR 125L",
+    "consumoRuta": 2.5,
+    "factorPeaje": 0.5
+  },
+  {
     "id": 73,
     "tipo": "moto",
     "marca": "Honda",
@@ -376,6 +457,15 @@ export const VEHICULOS_ARGENTINA = [
     "modelo": "B110",
     "etiqueta": "Motomel B110",
     "consumoRuta": 2.1,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 92,
+    "tipo": "moto",
+    "marca": "Motomel",
+    "modelo": "Skua 150",
+    "etiqueta": "Motomel Skua 150",
+    "consumoRuta": 2.6,
     "factorPeaje": 0.5
   },
   {
@@ -559,6 +649,33 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
+    "id": 89,
+    "tipo": "moto",
+    "marca": "Suzuki",
+    "modelo": "AX 100",
+    "etiqueta": "Suzuki AX 100",
+    "consumoRuta": 2.5,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 91,
+    "tipo": "moto",
+    "marca": "Suzuki",
+    "modelo": "EN 125",
+    "etiqueta": "Suzuki EN 125",
+    "consumoRuta": 2.3,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 90,
+    "tipo": "moto",
+    "marca": "Suzuki",
+    "modelo": "GN 125",
+    "etiqueta": "Suzuki GN 125",
+    "consumoRuta": 2.3,
+    "factorPeaje": 0.5
+  },
+  {
     "id": 12,
     "tipo": "auto",
     "marca": "Toyota",
@@ -685,6 +802,15 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 1.0
   },
   {
+    "id": 85,
+    "tipo": "moto",
+    "marca": "Yamaha",
+    "modelo": "Crypton 110",
+    "etiqueta": "Yamaha Crypton 110",
+    "consumoRuta": 2.0,
+    "factorPeaje": 0.5
+  },
+  {
     "id": 75,
     "tipo": "moto",
     "marca": "Yamaha",
@@ -694,12 +820,48 @@ export const VEHICULOS_ARGENTINA = [
     "factorPeaje": 0.5
   },
   {
+    "id": 88,
+    "tipo": "moto",
+    "marca": "Yamaha",
+    "modelo": "FZ16",
+    "etiqueta": "Yamaha FZ16",
+    "consumoRuta": 2.4,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 86,
+    "tipo": "moto",
+    "marca": "Yamaha",
+    "modelo": "XTZ 125",
+    "etiqueta": "Yamaha XTZ 125",
+    "consumoRuta": 2.5,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 87,
+    "tipo": "moto",
+    "marca": "Yamaha",
+    "modelo": "XTZ 250",
+    "etiqueta": "Yamaha XTZ 250",
+    "consumoRuta": 3.4,
+    "factorPeaje": 0.5
+  },
+  {
     "id": 76,
     "tipo": "moto",
     "marca": "Yamaha",
     "modelo": "YBR 125",
     "etiqueta": "Yamaha YBR 125",
     "consumoRuta": 2.2,
+    "factorPeaje": 0.5
+  },
+  {
+    "id": 94,
+    "tipo": "moto",
+    "marca": "Zanella",
+    "modelo": "RX 150",
+    "etiqueta": "Zanella RX 150",
+    "consumoRuta": 2.5,
     "factorPeaje": 0.5
   },
   {
