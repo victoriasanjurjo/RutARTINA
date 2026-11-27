@@ -9,8 +9,9 @@ import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
  * @param {number} options.fuelPricePerLiter Precio del combustible en ARS por litro.
  * @returns {object} Métricas y costos calculados.
  */
-export function calculateRouteCosts(route, { vehicleType, consumptionPer100Km, fuelPricePerLiter }) {
+export function calculateRouteCosts(route, { vehicleType, factorPeaje, consumptionPer100Km, fuelPricePerLiter }) {
   const vehicle = CONFIG_ARGENTINA.vehiculos[vehicleType] ?? CONFIG_ARGENTINA.vehiculos["VEH-02"];
+  const tollFactor = typeof factorPeaje === "number" ? factorPeaje : vehicle.factorPeaje;
   const distanceKm = route.distance / 1000;
   const durationMinutes = Math.round(route.duration / 60);
 
@@ -21,7 +22,7 @@ export function calculateRouteCosts(route, { vehicleType, consumptionPer100Km, f
   let tollCost = 0;
   if (distanceKm >= CONFIG_ARGENTINA.peajes.distanciaMinimaKm) {
     const baseToll = (distanceKm / 100) * CONFIG_ARGENTINA.peajes.costoPromedioPor100KmAuto;
-    tollCost = Math.round(baseToll * vehicle.factorPeaje);
+    tollCost = Math.round(baseToll * tollFactor);
   }
 
   const totalCost = fuelCost + tollCost;

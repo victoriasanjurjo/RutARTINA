@@ -1,11 +1,13 @@
 import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
+import { VEHICULOS_ARGENTINA } from "../../config/vehiculos.js";
 import { geocodePlace, fetchRoutes, fetchFuelPrices } from "./api.js";
 import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculator.js";
 
 const form = document.getElementById("route-form");
 const originInput = document.getElementById("origin-input");
 const destinationInput = document.getElementById("destination-input");
-const vehicleSelect = document.getElementById("vehicle-select");
+const vehicleSearch = document.getElementById("vehicle-search");
+const vehiclesDatalist = document.getElementById("vehicles-datalist");
 const vehicleHint = document.getElementById("vehicle-hint");
 const fuelSelect = document.getElementById("fuel-select");
 const fuelPriceLabel = document.getElementById("fuel-price-label");
@@ -16,29 +18,37 @@ const statusMessage = document.getElementById("status-message");
 const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
 
-// Poblar selector de vehículos desde CONFIG_ARGENTINA
-function initVehicleSelector() {
-  Object.values(CONFIG_ARGENTINA.vehiculos).forEach((veh) => {
+let selectedVehicle = VEHICULOS_ARGENTINA.find((v) => v.etiqueta === "Fiat Cronos") || VEHICULOS_ARGENTINA[0];
+
+// Poblar datalist de autocompletado desde config/vehiculos.js (generado desde SQLite)
+function initVehicleSearch() {
+  VEHICULOS_ARGENTINA.forEach((veh) => {
     const option = document.createElement("option");
-    option.value = veh.id;
-    option.textContent = `${veh.nombre} (${veh.consumoRuta} L/100 km)`;
-    vehicleSelect.appendChild(option);
+    option.value = veh.etiqueta;
+    option.label = `${veh.tipo === "moto" ? "Moto" : "Auto"} · ${veh.consumoRuta} L/100 km`;
+    vehiclesDatalist.appendChild(option);
   });
-  vehicleSelect.value = "VEH-02";
-  fuelPriceInput.value = CONFIG_ARGENTINA.precioNaftaSuperDefault;
-  updateVehicleSelection();
+  vehicleSearch.value = selectedVehicle.etiqueta;
+  updateVehicleFromSearch();
 }
 
-function updateVehicleSelection() {
-  const selected = CONFIG_ARGENTINA.vehiculos[vehicleSelect.value];
-  if (!selected) return;
-  consumptionInput.value = selected.consumoRuta.toFixed(1);
-  const peajeLabel = selected.factorPeaje < 1 ? "Peaje 50%" : "Peaje 100%";
-  vehicleHint.textContent = `${selected.modelos} · ${peajeLabel}`;
+function updateVehicleFromSearch() {
+  const query = vehicleSearch.value.trim().toLowerCase();
+  const match = VEHICULOS_ARGENTINA.find((v) => v.etiqueta.toLowerCase() === query);
+  if (match) {
+    selectedVehicle = match;
+    consumptionInput.value = match.consumoRuta.toFixed(1);
+    const tipoLabel = match.tipo === "moto" ? "Motocicleta" : "Auto / Pick-up";
+    const peajeLabel = match.factorPeaje < 1 ? "Peaje 50%" : "Peaje 100%";
+    vehicleHint.textContent = `${tipoLabel} · ${peajeLabel}`;
+  } else {
+    vehicleHint.textContent = "Modelo personalizado · Ajusta el consumo manualmente";
+  }
 }
 
-vehicleSelect.addEventListener("change", updateVehicleSelection);
-initVehicleSelector();
+vehicleSearch.addEventListener("input", updateVehicleFromSearch);
+vehicleSearch.addEventListener("change", updateVehicleFromSearch);
+initVehicleSearch();
 
 let activeFuels = CONFIG_ARGENTINA.combustibles;
 
@@ -189,7 +199,7 @@ form.addEventListener("submit", async (event) => {
 
   const originQuery = originInput.value.trim();
   const destQuery = destinationInput.value.trim();
-  const vehicleType = vehicleSelect.value || "VEH-02";
+  const factorPeaje = selectedVehicle?.factorPeaje ?? 1.0;
   const consumptionPer100Km = Number.parseFloat(consumptionInput.value);
   const fuelPricePerLiter = Number.parseFloat(fuelPriceInput.value);
 
@@ -221,7 +231,7 @@ form.addEventListener("submit", async (event) => {
     const evaluatedRoutes = rawRoutes
       .map((route) =>
         calculateRouteCosts(route, {
-          vehicleType,
+          factorPeaje,
           consumptionPer100Km,
           fuelPricePerLiter,
         })
