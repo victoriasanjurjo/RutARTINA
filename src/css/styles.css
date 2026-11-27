@@ -1,20 +1,21 @@
 :root {
-  --bg-app: #f8fafc;
-  --bg-panel: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-color: #e2e8f0;
-  --accent: #1e3a8a;
-  --accent-hover: #1e40af;
-  --best-route: #059669;
-  --best-route-bg: #ecfdf5;
+  --bg-app: #0b1120;
+  --bg-panel: #111827;
+  --bg-subtle: #0b1120;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #1f2937;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-text: #082f49;
+  --best-route: #10b981;
+  --best-route-bg: rgba(16, 185, 129, 0.1);
   --alt-route: #64748b;
-  --error-text: #b91c1c;
-  --error-bg: #fef2f2;
+  --error-text: #fca5a5;
+  --error-bg: rgba(185, 28, 28, 0.18);
   --radius-md: 10px;
   --radius-sm: 6px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 *,
@@ -500,7 +501,7 @@ body {
 
 #vehicle-search {
   padding-right: 2rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23475569' d='M2.5 4.5L6 8l3.5-3.5z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M2.5 4.5L6 8l3.5-3.5z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 12px;
@@ -578,11 +579,11 @@ body {
 .btn-primary {
   padding: 0.75rem 1rem;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-text);
   border: none;
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
