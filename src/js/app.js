@@ -196,16 +196,25 @@ function renderResults(evaluatedRoutes) {
   routesList.innerHTML = "";
   resultsSection.hidden = false;
 
+  const bestCost = evaluatedRoutes[0]?.totalCost ?? 0;
+
   evaluatedRoutes.forEach((route, index) => {
     const isBest = index === 0;
+    const diffCost = route.totalCost - bestCost;
+    const diffLabel = !isBest && diffCost > 0 ? ` (+${formatCurrency(diffCost)})` : "";
+    const refuelText =
+      route.refuelStops.length > 0
+        ? `Cargar combustible cerca del ${route.refuelStops.map((km) => `km ${km}`).join(" y ")}`
+        : "Autonomía suficiente (sin paradas obligatorias)";
+
     const card = document.createElement("article");
     card.className = `route-card ${isBest ? "is-best is-selected" : ""}`;
     card.tabIndex = 0;
 
     card.innerHTML = `
       <div class="route-card-header">
-        <span class="route-badge">${isBest ? "Mejor ruta" : `Alternativa ${index}`}</span>
-        <span class="route-total">${formatCurrency(route.totalCost)}</span>
+        <span class="route-badge">${isBest ? "Mejor ruta" : `Alternativa ${index}${diffLabel}`}</span>
+        <span class="route-total mono">${formatCurrency(route.totalCost)}</span>
       </div>
       <div class="route-metrics">
         <span>Distancia: <strong>${route.distanceKm.toFixed(1)} km</strong></span>
@@ -213,6 +222,7 @@ function renderResults(evaluatedRoutes) {
         <span>Combustible: <strong>${formatCurrency(route.fuelCost)}</strong> (${route.liters.toFixed(1)} L)</span>
         <span>Peajes est.: <strong>${formatCurrency(route.tollCost)}</strong></span>
       </div>
+      <div class="route-refuel-tip">${refuelText}</div>
     `;
 
     card.addEventListener("click", () => selectRoute(index));

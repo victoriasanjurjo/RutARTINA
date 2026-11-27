@@ -27,6 +27,18 @@ export function calculateRouteCosts(route, { vehicleType, factorPeaje, consumpti
 
   const totalCost = fuelCost + tollCost;
 
+  // Sugerencia de paradas para cargar combustible (85% del tanque para evitar reserva)
+  const tankLiters = tollFactor < 1 ? 14 : 45;
+  const safeRangeKm = ((tankLiters * 0.85) / consumptionPer100Km) * 100;
+  const refuelStops = [];
+  if (safeRangeKm > 0 && distanceKm > safeRangeKm) {
+    let nextStopKm = Math.round(safeRangeKm);
+    while (nextStopKm < distanceKm - 20) {
+      refuelStops.push(nextStopKm);
+      nextStopKm += Math.round(safeRangeKm);
+    }
+  }
+
   return {
     distanceKm,
     durationMinutes,
@@ -34,6 +46,7 @@ export function calculateRouteCosts(route, { vehicleType, factorPeaje, consumpti
     fuelCost,
     tollCost,
     totalCost,
+    refuelStops,
     geometry: route.geometry,
   };
 }

@@ -90,7 +90,7 @@ export async function geocodePlace(query) {
 export async function fetchRoutes(origin, destination) {
   const coordinates = `${origin.lon},${origin.lat};${destination.lon},${destination.lat}`;
   const params = new URLSearchParams({
-    alternatives: "true",
+    alternatives: "3",
     overview: "full",
     geometries: "geojson",
   });

@@ -700,6 +700,15 @@ body {
   color: var(--text-primary);
 }
 
+.route-refuel-tip {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
 .map-container {
   position: relative;
   height: 100%;
