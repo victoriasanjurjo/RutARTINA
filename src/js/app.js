@@ -53,36 +53,36 @@ const REGIONES_AMERICA = [
   {
     titulo: "América",
     paises: [
-      { nombre: "Antigua y Barbuda", coords: [17.0608, -61.7964], zoom: 10, bandera: "antigua_y_barbuda.svg" },
-      { nombre: "Argentina", coords: [-34.6037, -58.3816], zoom: 5, bandera: "argentina.svg" },
-      { nombre: "Bahamas", coords: [25.0343, -77.3963], zoom: 7, bandera: "bahamas.svg" },
-      { nombre: "Barbados", coords: [13.1939, -59.5432], zoom: 11, bandera: "barbados.svg" },
-      { nombre: "Belice", coords: [17.1899, -88.4976], zoom: 8, bandera: "belice.svg" },
-      { nombre: "Bolivia", coords: [-16.2902, -63.5887], zoom: 6, bandera: "bolivia.svg" },
-      { nombre: "Brasil", coords: [-14.235, -51.9253], zoom: 4, bandera: "brasil.svg" },
-      { nombre: "Canadá", coords: [56.1304, -106.3468], zoom: 4, bandera: "canada.svg" },
-      { nombre: "Chile", coords: [-35.6751, -71.543], zoom: 5, bandera: "chile.svg" },
-      { nombre: "Colombia", coords: [4.5709, -74.2973], zoom: 6, bandera: "colombia.svg" },
-      { nombre: "Costa Rica", coords: [9.7489, -83.7534], zoom: 7, bandera: "costa_rica.svg" },
-      { nombre: "Cuba", coords: [21.5218, -77.7812], zoom: 6, bandera: "cuba.svg" },
-      { nombre: "Ecuador", coords: [-1.8312, -78.1834], zoom: 6, bandera: "ecuador.svg" },
-      { nombre: "El Salvador", coords: [13.7942, -88.8965], zoom: 8, bandera: "el_salvador.svg" },
-      { nombre: "Estados Unidos", coords: [37.0902, -95.7129], zoom: 4, bandera: "estados_unidos.svg" },
-      { nombre: "Granada", coords: [12.1165, -61.679], zoom: 11, bandera: "granada.svg" },
-      { nombre: "Guatemala", coords: [15.7835, -90.2308], zoom: 7, bandera: "guatemala.svg" },
-      { nombre: "Guyana", coords: [4.8604, -58.9302], zoom: 7, bandera: "guyana.svg" },
-      { nombre: "Haití", coords: [18.9712, -72.2852], zoom: 8, bandera: "haiti.svg" },
-      { nombre: "Honduras", coords: [15.2, -86.2419], zoom: 7, bandera: "honduras.svg" },
-      { nombre: "Jamaica", coords: [18.1096, -77.2975], zoom: 9, bandera: "jamaica.svg" },
-      { nombre: "México", coords: [23.6345, -102.5528], zoom: 5, bandera: "mexico.svg" },
-      { nombre: "Nicaragua", coords: [12.8654, -85.2072], zoom: 7, bandera: "nicaragua.svg" },
-      { nombre: "Panamá", coords: [8.538, -80.7821], zoom: 7, bandera: "panama.svg" },
-      { nombre: "Paraguay", coords: [-23.4425, -58.4438], zoom: 6, bandera: "paraguay.svg" },
-      { nombre: "Perú", coords: [-9.19, -75.0152], zoom: 5, bandera: "peru.svg" },
-      { nombre: "República Dominicana", coords: [18.7357, -70.1627], zoom: 8, bandera: "republica_dominicana.svg" },
-      { nombre: "Trinidad y Tobago", coords: [10.6918, -61.2225], zoom: 9, bandera: "trinidad_y_tobago.svg" },
-      { nombre: "Uruguay", coords: [-32.5228, -55.7658], zoom: 7, bandera: "uruguay.svg" },
-      { nombre: "Venezuela", coords: [6.4238, -66.5897], zoom: 6, bandera: "venezuela.svg" },
+      { nombre: "Antigua y Barbuda", coords: [17.0608, -61.7964], zoom: 10, iso: "ag" },
+      { nombre: "Argentina", coords: [-34.6037, -58.3816], zoom: 5, iso: "ar" },
+      { nombre: "Bahamas", coords: [25.0343, -77.3963], zoom: 7, iso: "bs" },
+      { nombre: "Barbados", coords: [13.1939, -59.5432], zoom: 11, iso: "bb" },
+      { nombre: "Belice", coords: [17.1899, -88.4976], zoom: 8, iso: "bz" },
+      { nombre: "Bolivia", coords: [-16.2902, -63.5887], zoom: 6, iso: "bo" },
+      { nombre: "Brasil", coords: [-14.235, -51.9253], zoom: 4, iso: "br" },
+      { nombre: "Canadá", coords: [56.1304, -106.3468], zoom: 4, iso: "ca" },
+      { nombre: "Chile", coords: [-35.6751, -71.543], zoom: 5, iso: "cl" },
+      { nombre: "Colombia", coords: [4.5709, -74.2973], zoom: 6, iso: "co" },
+      { nombre: "Costa Rica", coords: [9.7489, -83.7534], zoom: 7, iso: "cr" },
+      { nombre: "Cuba", coords: [21.5218, -77.7812], zoom: 6, iso: "cu" },
+      { nombre: "Ecuador", coords: [-1.8312, -78.1834], zoom: 6, iso: "ec" },
+      { nombre: "El Salvador", coords: [13.7942, -88.8965], zoom: 8, iso: "sv" },
+      { nombre: "Estados Unidos", coords: [37.0902, -95.7129], zoom: 4, iso: "us" },
+      { nombre: "Granada", coords: [12.1165, -61.679], zoom: 11, iso: "gd" },
+      { nombre: "Guatemala", coords: [15.7835, -90.2308], zoom: 7, iso: "gt" },
+      { nombre: "Guyana", coords: [4.8604, -58.9302], zoom: 7, iso: "gy" },
+      { nombre: "Haití", coords: [18.9712, -72.2852], zoom: 8, iso: "ht" },
+      { nombre: "Honduras", coords: [15.2, -86.2419], zoom: 7, iso: "hn" },
+      { nombre: "Jamaica", coords: [18.1096, -77.2975], zoom: 9, iso: "jm" },
+      { nombre: "México", coords: [23.6345, -102.5528], zoom: 5, iso: "mx" },
+      { nombre: "Nicaragua", coords: [12.8654, -85.2072], zoom: 7, iso: "ni" },
+      { nombre: "Panamá", coords: [8.538, -80.7821], zoom: 7, iso: "pa" },
+      { nombre: "Paraguay", coords: [-23.4425, -58.4438], zoom: 6, iso: "py" },
+      { nombre: "Perú", coords: [-9.19, -75.0152], zoom: 5, iso: "pe" },
+      { nombre: "República Dominicana", coords: [18.7357, -70.1627], zoom: 8, iso: "do" },
+      { nombre: "Trinidad y Tobago", coords: [10.6918, -61.2225], zoom: 9, iso: "tt" },
+      { nombre: "Uruguay", coords: [-32.5228, -55.7658], zoom: 7, iso: "uy" },
+      { nombre: "Venezuela", coords: [6.4238, -66.5897], zoom: 6, iso: "ve" },
     ],
   },
   {
@@ -187,11 +187,9 @@ function initLandingPage() {
       btn.type = "button";
       btn.className = "country-btn";
 
-      if (pais.bandera || pais.iso) {
+      if (pais.iso) {
         const img = document.createElement("img");
-        img.src = pais.bandera
-          ? `./assets/paises/${pais.bandera}`
-          : `https://flagcdn.com/${pais.iso}.svg`;
+        img.src = `https://flagcdn.com/${pais.iso}.svg`;
         img.alt = "";
         img.className = "country-flag";
         img.loading = "lazy";
