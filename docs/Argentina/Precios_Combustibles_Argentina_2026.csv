@@ -1,0 +1,21 @@
+id,petrolera,tipo_combustible,nombre_comercial,unidad,precio_ars,especificacion,uso_recomendado
+COMB-01,YPF,Nafta Súper,Súper (Grado 2),Litro,2049.0,95 RON,Autos nafteros aspirados y uso estándar
+COMB-02,YPF,Nafta Premium,Infinia (Grado 3),Litro,2246.0,98 RON,"Motores turbo, inyección directa y alta compresión"
+COMB-03,YPF,Gasoil Común,Diesel 500 (Grado 2),Litro,2199.0,500 ppm azufre,"Utilitarios, camiones y diésel antiguos sin DPF"
+COMB-04,YPF,Gasoil Premium,Infinia Diesel (Grado 3),Litro,2379.0,<10 ppm azufre (Euro 5),Pick-ups y SUV diésel modernas con filtro DPF/Common Rail
+COMB-05,YPF,GNC,Gas Natural Comprimido,m³,835.0,Equiv. ~1.13 L nafta,Vehículos convertidos a GNC (uso intensivo/urbano)
+COMB-06,Shell,Nafta Súper,Shell Súper,Litro,2161.0,95 RON,Autos nafteros aspirados y uso estándar
+COMB-07,Shell,Nafta Premium,Shell V-Power Nafta,Litro,2436.0,98 RON,"Motores turbo, deportivos y alta compresión"
+COMB-08,Shell,Gasoil Común,Shell Evolux Diesel,Litro,2282.0,500 ppm azufre,"Utilitarios, transporte y diésel convencionales"
+COMB-09,Shell,Gasoil Premium,Shell V-Power Diesel,Litro,2537.0,<10 ppm azufre (Euro 5),Pick-ups y SUV diésel modernas con filtro DPF
+COMB-10,Shell,GNC,Gas Natural Comprimido,m³,830.0,Equiv. ~1.13 L nafta,Vehículos convertidos a GNC
+COMB-11,Axion Energy,Nafta Súper,Axion Súper,Litro,2117.0,95 RON,Autos nafteros aspirados y uso estándar
+COMB-12,Axion Energy,Nafta Premium,Quantium Nafta,Litro,2383.0,98 RON,Motores turbo y alta exigencia
+COMB-13,Axion Energy,Gasoil Común,Axion Diesel X10,Litro,2297.0,500 ppm azufre,Utilitarios y vehículos diésel convencionales
+COMB-14,Axion Energy,Gasoil Premium,Quantium Diesel X10,Litro,2513.0,<10 ppm azufre (Euro 5),Pick-ups y SUV diésel modernas con filtro DPF
+COMB-15,Axion Energy,GNC,Gas Natural Comprimido,m³,862.0,Equiv. ~1.13 L nafta,Vehículos convertidos a GNC
+COMB-16,Puma Energy,Nafta Súper,Puma Súper,Litro,2059.0,95 RON,Autos nafteros aspirados y uso estándar
+COMB-17,Puma Energy,Nafta Premium,Max Premium,Litro,2310.0,98 RON,Motores turbo y alta compresión
+COMB-18,Puma Energy,Gasoil Común,Puma Diesel,Litro,2227.0,500 ppm azufre,Utilitarios y vehículos diésel convencionales
+COMB-19,Puma Energy,Gasoil Premium,Ion Puma Diesel,Litro,2447.0,<10 ppm azufre (Euro 5),Pick-ups y SUV diésel modernas con filtro DPF
+COMB-20,Puma Energy,GNC,Gas Natural Comprimido,m³,855.0,Equiv. ~1.13 L nafta,Vehículos convertidos a GNC
