@@ -175,7 +175,10 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.65rem;
-  align-items: end;
+}
+
+.params-grid .field-group input {
+  margin-top: auto;
 }
 
 .btn-primary {
