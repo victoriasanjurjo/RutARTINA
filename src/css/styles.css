@@ -502,6 +502,11 @@ a:focus-visible {
   gap: 0.75rem;
 }
 
+.app-header .brand-icon {
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
 .app-header h1 {
   margin: 0;
   font-size: 1.25rem;
