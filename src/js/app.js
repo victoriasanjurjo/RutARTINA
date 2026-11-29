@@ -341,12 +341,12 @@ function clearMapLayers() {
 
 function getPolylineStyle(idx, activeIdx) {
   if (idx === activeIdx) {
-    return { color: "#38bdf8", weight: 6, opacity: 1 };
+    return { color: "#0a0a0a", weight: 6, opacity: 1 };
   }
   if (idx === 0) {
-    return { color: "#10b981", weight: 5, opacity: 0.78 };
+    return { color: "#059669", weight: 5, opacity: 0.8 };
   }
-  return { color: "#64748b", weight: 4, opacity: 0.55 };
+  return { color: "#71717a", weight: 4, opacity: 0.55 };
 }
 
 function selectRoute(index, { scrollCard = false } = {}) {
