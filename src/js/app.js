@@ -17,8 +17,12 @@ const consumptionInput = document.getElementById("consumption-input");
 const fuelPriceInput = document.getElementById("fuel-price-input");
 const calculateBtn = document.getElementById("calculate-btn");
 const statusMessage = document.getElementById("status-message");
+const emptyState = document.getElementById("empty-state");
 const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
+const swapRouteBtn = document.getElementById("swap-route-btn");
+const copySummaryBtn = document.getElementById("copy-summary-btn");
+const mobileTabs = document.querySelectorAll(".mobile-tab");
 
 const PREVIEW_MODES = {
   auto: {
@@ -55,6 +59,34 @@ function initLandingInteractions() {
       landingPage.hidden = false;
     });
   }
+
+  appShell.dataset.mobileView = "sidebar";
+  mobileTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetView = tab.dataset.view;
+      appShell.dataset.mobileView = targetView;
+      mobileTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+      if (targetView === "map") {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
+    });
+  });
+
+  if (swapRouteBtn) {
+    swapRouteBtn.addEventListener("click", () => {
+      const prevOrigin = originInput.value;
+      originInput.value = destinationInput.value;
+      destinationInput.value = prevOrigin;
+      originInput.closest(".field-group")?.classList.remove("has-error");
+      destinationInput.closest(".field-group")?.classList.remove("has-error");
+    });
+  }
+
+  [originInput, destinationInput, consumptionInput, fuelPriceInput].forEach((input) => {
+    input.addEventListener("input", () => {
+      input.closest(".field-group")?.classList.remove("has-error");
+    });
+  });
 
   const toggleBtns = document.querySelectorAll(".preview-toggle .toggle-btn");
   toggleBtns.forEach((btn) => {
@@ -159,16 +191,8 @@ L.tileLayer(
 const routeLayerGroup = L.layerGroup().addTo(map);
 const markerLayerGroup = L.layerGroup().addTo(map);
 let renderedPolylines = [];
-
-// Actualizar consumo sugerido al cambiar de vehículo
-form.querySelectorAll('input[name="vehicle"]').forEach((radio) => {
-  radio.addEventListener("change", (event) => {
-    const selected = CONFIG_ARGENTINA.vehiculos[event.target.value];
-    if (selected) {
-      consumptionInput.value = selected.consumoLitrosPor100Km.toFixed(1);
-    }
-  });
-});
+let lastEvaluatedRoutes = [];
+let selectedRouteIndex = 0;
 
 function setStatus(message, type = "info") {
   if (!message) {
@@ -186,13 +210,29 @@ function clearMapLayers() {
   renderedPolylines = [];
 }
 
-function selectRoute(index) {
+function getPolylineStyle(idx, activeIdx) {
+  if (idx === activeIdx) {
+    return { color: "#38bdf8", weight: 6, opacity: 1 };
+  }
+  if (idx === 0) {
+    return { color: "#10b981", weight: 5, opacity: 0.78 };
+  }
+  return { color: "#64748b", weight: 4, opacity: 0.55 };
+}
+
+function selectRoute(index, { scrollCard = false } = {}) {
+  selectedRouteIndex = index;
   const cards = routesList.querySelectorAll(".route-card");
   cards.forEach((card, idx) => {
-    card.classList.toggle("is-selected", idx === index);
+    const isSelected = idx === index;
+    card.classList.toggle("is-selected", isSelected);
+    if (isSelected && scrollCard) {
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   });
 
   renderedPolylines.forEach((layer, idx) => {
+    layer.setStyle(getPolylineStyle(idx, index));
     if (idx === index) {
       layer.bringToFront();
       map.fitBounds(layer.getBounds(), { padding: [40, 40] });
@@ -200,8 +240,38 @@ function selectRoute(index) {
   });
 }
 
+if (copySummaryBtn) {
+  copySummaryBtn.addEventListener("click", async () => {
+    const route = lastEvaluatedRoutes[selectedRouteIndex];
+    if (!route) return;
+    const summary = [
+      `RutARTINA — ${originInput.value.trim()} → ${destinationInput.value.trim()}`,
+      `Vehículo: ${vehicleSearch.value.trim() || "Personalizado"} (${consumptionInput.value} L/100 km)`,
+      `Distancia: ${route.distanceKm.toFixed(1)} km · Tiempo: ${formatDuration(route.durationMinutes)}`,
+      `Combustible: ${formatCurrency(route.fuelCost)} (${route.liters.toFixed(1)} L)`,
+      `Peajes est.: ${formatCurrency(route.tollCost)}`,
+      `Costo total estimado: ${formatCurrency(route.totalCost)}`,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(summary);
+      copySummaryBtn.textContent = "¡Copiado!";
+      copySummaryBtn.classList.add("is-copied");
+      setTimeout(() => {
+        copySummaryBtn.textContent = "Copiar resumen";
+        copySummaryBtn.classList.remove("is-copied");
+      }, 2000);
+    } catch {
+      setStatus("No se pudo copiar al portapapeles en este navegador.", "error");
+    }
+  });
+}
+
 function renderResults(evaluatedRoutes) {
+  lastEvaluatedRoutes = evaluatedRoutes;
+  selectedRouteIndex = 0;
   routesList.innerHTML = "";
+  if (emptyState) emptyState.hidden = true;
   resultsSection.hidden = false;
 
   const bestCost = evaluatedRoutes[0]?.totalCost ?? 0;
@@ -243,15 +313,11 @@ function renderResults(evaluatedRoutes) {
 
     routesList.appendChild(card);
 
-    // Dibujar en el mapa (las alternativas primero, la mejor al frente)
     const polyline = L.geoJSON(route.geometry, {
-      style: {
-        color: isBest ? "#059669" : "#64748b",
-        weight: isBest ? 6 : 4,
-        opacity: isBest ? 0.95 : 0.65,
-      },
+      style: getPolylineStyle(index, 0),
     }).addTo(routeLayerGroup);
 
+    polyline.on("click", () => selectRoute(index, { scrollCard: true }));
     renderedPolylines.push(polyline);
   });
 
@@ -270,6 +336,11 @@ form.addEventListener("submit", async (event) => {
   const consumptionPer100Km = Number.parseFloat(consumptionInput.value);
   const fuelPricePerLiter = Number.parseFloat(fuelPriceInput.value);
 
+  originInput.closest(".field-group")?.classList.toggle("has-error", !originQuery);
+  destinationInput.closest(".field-group")?.classList.toggle("has-error", !destQuery);
+  consumptionInput.closest(".field-group")?.classList.toggle("has-error", Number.isNaN(consumptionPer100Km) || consumptionPer100Km <= 0);
+  fuelPriceInput.closest(".field-group")?.classList.toggle("has-error", Number.isNaN(fuelPricePerLiter) || fuelPricePerLiter <= 0);
+
   if (!originQuery || !destQuery) {
     setStatus("Por favor, ingresa un origen y un destino.", "error");
     return;
@@ -281,7 +352,9 @@ form.addEventListener("submit", async (event) => {
   }
 
   calculateBtn.disabled = true;
+  calculateBtn.textContent = "Calculando ruta...";
   resultsSection.hidden = true;
+  if (emptyState) emptyState.hidden = true;
   clearMapLayers();
   setStatus("Buscando ubicaciones y calculando rutas...", "info");
 
@@ -308,8 +381,10 @@ form.addEventListener("submit", async (event) => {
     setStatus("");
     renderResults(evaluatedRoutes);
   } catch (error) {
+    if (emptyState) emptyState.hidden = false;
     setStatus(error.message || "Ocurrió un error al calcular la ruta.", "error");
   } finally {
     calculateBtn.disabled = false;
+    calculateBtn.textContent = "Calcular mejor ruta y costos";
   }
 });
