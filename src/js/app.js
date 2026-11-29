@@ -1,6 +1,6 @@
 import { CONFIG_ARGENTINA } from "../../config/tarifas.js";
 import { VEHICULOS_ARGENTINA } from "../../config/vehiculos.js";
-import { geocodePlace, fetchRoutes, fetchFuelPrices } from "./api.js";
+import { geocodePlace, suggestPlaces, fetchRoutes, fetchFuelPrices } from "./api.js";
 import { calculateRouteCosts, formatCurrency, formatDuration } from "./calculator.js";
 
 const landingPage = document.getElementById("landing-page");
@@ -17,12 +17,21 @@ const consumptionInput = document.getElementById("consumption-input");
 const fuelPriceInput = document.getElementById("fuel-price-input");
 const calculateBtn = document.getElementById("calculate-btn");
 const statusMessage = document.getElementById("status-message");
+const loadingSkeleton = document.getElementById("loading-skeleton");
 const emptyState = document.getElementById("empty-state");
 const resultsSection = document.getElementById("results-section");
 const routesList = document.getElementById("routes-list");
 const swapRouteBtn = document.getElementById("swap-route-btn");
 const copySummaryBtn = document.getElementById("copy-summary-btn");
 const mobileTabs = document.querySelectorAll(".mobile-tab");
+const originSuggestions = document.getElementById("origin-suggestions");
+const destinationSuggestions = document.getElementById("destination-suggestions");
+const vehicleFilterChips = document.querySelectorAll(".filter-chip");
+const fuelSourceBadge = document.getElementById("fuel-source-badge");
+const paramsPreview = document.getElementById("params-preview");
+const quickRouteChips = document.querySelectorAll(".quick-route-chip");
+
+const resolvedPlaces = { origin: null, destination: null };
 
 const PREVIEW_MODES = {
   auto: {
@@ -77,16 +86,111 @@ function initLandingInteractions() {
       const prevOrigin = originInput.value;
       originInput.value = destinationInput.value;
       destinationInput.value = prevOrigin;
+      const prevResolved = resolvedPlaces.origin;
+      resolvedPlaces.origin = resolvedPlaces.destination;
+      resolvedPlaces.destination = prevResolved;
       originInput.closest(".field-group")?.classList.remove("has-error");
       destinationInput.closest(".field-group")?.classList.remove("has-error");
     });
   }
 
+  function updateParamsPreview() {
+    if (!paramsPreview) return;
+    const cons = Number.parseFloat(consumptionInput.value);
+    const price = Number.parseFloat(fuelPriceInput.value);
+    const consText = Number.isNaN(cons) ? "-" : cons.toFixed(1);
+    const priceText = Number.isNaN(price) ? "-" : Math.round(price);
+    paramsPreview.textContent = `${consText} L/100 km · $${priceText}/L`;
+  }
+
   [originInput, destinationInput, consumptionInput, fuelPriceInput].forEach((input) => {
     input.addEventListener("input", () => {
       input.closest(".field-group")?.classList.remove("has-error");
+      if (input === consumptionInput || input === fuelPriceInput) {
+        updateParamsPreview();
+      }
     });
   });
+
+  function attachPlaceAutocomplete(inputEl, listEl, key) {
+    let debounceTimer = null;
+    let activeController = null;
+
+    const closeList = () => {
+      listEl.innerHTML = "";
+      listEl.hidden = true;
+    };
+
+    inputEl.addEventListener("input", () => {
+      resolvedPlaces[key] = null;
+      const query = inputEl.value.trim();
+      clearTimeout(debounceTimer);
+      if (activeController) activeController.abort();
+
+      if (query.length < 3) {
+        closeList();
+        return;
+      }
+
+      debounceTimer = setTimeout(async () => {
+        activeController = new AbortController();
+        try {
+          const suggestions = await suggestPlaces(query, activeController.signal);
+          listEl.innerHTML = "";
+          if (suggestions.length === 0) {
+            closeList();
+            return;
+          }
+
+          suggestions.forEach((item) => {
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "suggestion-item";
+            btn.textContent = item.shortName;
+            btn.addEventListener("click", () => {
+              inputEl.value = item.shortName;
+              resolvedPlaces[key] = item;
+              inputEl.closest(".field-group")?.classList.remove("has-error");
+              closeList();
+            });
+            li.appendChild(btn);
+            listEl.appendChild(li);
+          });
+          listEl.hidden = false;
+        } catch {
+          // Ignorar errores de aborto de red
+        }
+      }, 320);
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeList();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!inputEl.closest(".autocomplete-group")?.contains(e.target)) {
+        closeList();
+      }
+    });
+  }
+
+  if (originSuggestions && destinationSuggestions) {
+    attachPlaceAutocomplete(originInput, originSuggestions, "origin");
+    attachPlaceAutocomplete(destinationInput, destinationSuggestions, "destination");
+  }
+
+  quickRouteChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      originInput.value = chip.dataset.origin || "";
+      destinationInput.value = chip.dataset.dest || "";
+      resolvedPlaces.origin = null;
+      resolvedPlaces.destination = null;
+      form.requestSubmit();
+    });
+  });
+
+  updateParamsPreview();
 
   const toggleBtns = document.querySelectorAll(".preview-toggle .toggle-btn");
   toggleBtns.forEach((btn) => {
@@ -110,15 +214,32 @@ initLandingInteractions();
 let selectedVehicle = VEHICULOS_ARGENTINA.find((v) => v.etiqueta === "Fiat Cronos") || VEHICULOS_ARGENTINA[0];
 
 // Poblar datalist de autocompletado desde config/vehiculos.js (generado desde SQLite)
-function initVehicleSearch() {
-  VEHICULOS_ARGENTINA.forEach((veh) => {
+function populateVehicleDatalist(filterType = "all") {
+  vehiclesDatalist.innerHTML = "";
+  const filtered =
+    filterType === "all"
+      ? VEHICULOS_ARGENTINA
+      : VEHICULOS_ARGENTINA.filter((v) => v.tipo === filterType);
+
+  filtered.forEach((veh) => {
     const option = document.createElement("option");
     option.value = veh.etiqueta;
     option.label = `${veh.tipo === "moto" ? "Moto" : "Auto"} · ${veh.consumoRuta} L/100 km`;
     vehiclesDatalist.appendChild(option);
   });
+}
+
+function initVehicleSearch() {
+  populateVehicleDatalist("all");
   vehicleSearch.value = selectedVehicle.etiqueta;
   updateVehicleFromSearch();
+
+  vehicleFilterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      vehicleFilterChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+      populateVehicleDatalist(chip.dataset.vehicleType || "all");
+    });
+  });
 }
 
 function updateVehicleFromSearch() {
@@ -159,6 +280,10 @@ async function initFuelSelector() {
   const liveFuels = await fetchFuelPrices();
   if (liveFuels && liveFuels.length > 0) {
     renderFuelOptions(liveFuels);
+    if (fuelSourceBadge) {
+      fuelSourceBadge.textContent = "Precios oficiales en vivo";
+      fuelSourceBadge.classList.add("is-live");
+    }
   }
 }
 
@@ -167,6 +292,10 @@ function updateFuelSelection() {
   if (!selected) return;
   fuelPriceInput.value = selected.precio;
   fuelPriceLabel.textContent = `Precio (ARS/${selected.unidad})`;
+  if (paramsPreview) {
+    const cons = Number.parseFloat(consumptionInput.value);
+    paramsPreview.textContent = `${Number.isNaN(cons) ? "-" : cons.toFixed(1)} L/100 km · $${Math.round(selected.precio)}/${selected.unidad}`;
+  }
 }
 
 fuelSelect.addEventListener("change", updateFuelSelection);
@@ -355,14 +484,17 @@ form.addEventListener("submit", async (event) => {
   calculateBtn.textContent = "Calculando ruta...";
   resultsSection.hidden = true;
   if (emptyState) emptyState.hidden = true;
+  if (loadingSkeleton) loadingSkeleton.hidden = false;
   clearMapLayers();
-  setStatus("Buscando ubicaciones y calculando rutas...", "info");
+  setStatus("1/2 · Ubicando origen y destino...", "info");
 
   try {
     const [origin, destination] = await Promise.all([
-      geocodePlace(originQuery),
-      geocodePlace(destQuery),
+      resolvedPlaces.origin || geocodePlace(originQuery),
+      resolvedPlaces.destination || geocodePlace(destQuery),
     ]);
+
+    setStatus("2/2 · Calculando rutas alternativas y costos...", "info");
 
     L.marker([origin.lat, origin.lon]).addTo(markerLayerGroup).bindPopup(`<strong>Origen:</strong> ${origin.displayName}`);
     L.marker([destination.lat, destination.lon]).addTo(markerLayerGroup).bindPopup(`<strong>Destino:</strong> ${destination.displayName}`);
@@ -384,6 +516,7 @@ form.addEventListener("submit", async (event) => {
     if (emptyState) emptyState.hidden = false;
     setStatus(error.message || "Ocurrió un error al calcular la ruta.", "error");
   } finally {
+    if (loadingSkeleton) loadingSkeleton.hidden = true;
     calculateBtn.disabled = false;
     calculateBtn.textContent = "Calcular mejor ruta y costos";
   }

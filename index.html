@@ -175,7 +175,7 @@
         <div class="form-section">
           <span class="form-section-title">1. Recorrido</span>
           <div class="route-inputs-wrapper">
-            <div class="field-group">
+            <div class="field-group autocomplete-group">
               <label for="origin-input">Origen</label>
               <input
                 type="text"
@@ -183,8 +183,11 @@
                 name="origin"
                 placeholder="Ej: Buenos Aires, CABA"
                 autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="origin-suggestions"
                 required
               />
+              <ul id="origin-suggestions" class="suggestions-list" role="listbox" hidden></ul>
             </div>
 
             <button
@@ -197,7 +200,7 @@
               &#8645;
             </button>
 
-            <div class="field-group">
+            <div class="field-group autocomplete-group">
               <label for="destination-input">Destino</label>
               <input
                 type="text"
@@ -205,14 +208,24 @@
                 name="destination"
                 placeholder="Ej: Córdoba, Argentina"
                 autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="destination-suggestions"
                 required
               />
+              <ul id="destination-suggestions" class="suggestions-list" role="listbox" hidden></ul>
             </div>
           </div>
         </div>
 
         <div class="form-section">
-          <span class="form-section-title">2. Vehículo y combustible</span>
+          <div class="form-section-header">
+            <span class="form-section-title">2. Vehículo y combustible</span>
+            <div class="vehicle-type-filter" role="group" aria-label="Filtrar tipo de vehículo">
+              <button type="button" class="filter-chip is-active" data-vehicle-type="all">Todos</button>
+              <button type="button" class="filter-chip" data-vehicle-type="auto">Auto</button>
+              <button type="button" class="filter-chip" data-vehicle-type="moto">Moto</button>
+            </div>
+          </div>
           <div class="field-group">
             <label for="vehicle-search">Marca y modelo (auto o moto)</label>
             <input
@@ -228,37 +241,46 @@
           </div>
 
           <div class="field-group">
-            <label for="fuel-select">Combustible y petrolera</label>
+            <div class="label-with-badge">
+              <label for="fuel-select">Combustible y petrolera</label>
+              <span id="fuel-source-badge" class="source-badge">Tarifa local</span>
+            </div>
             <select id="fuel-select" name="fuel"></select>
           </div>
 
-          <div class="params-grid">
-            <div class="field-group">
-              <label for="consumption-input">Consumo en ruta (L/100 km)</label>
-              <input
-                type="number"
-                id="consumption-input"
-                name="consumption"
-                min="1"
-                max="40"
-                step="0.1"
-                value="5.8"
-                required
-              />
+          <details class="advanced-params">
+            <summary class="advanced-summary">
+              <span>Ajustar consumo o precio</span>
+              <span id="params-preview" class="mono params-preview">5.8 L/100 km · $2049/L</span>
+            </summary>
+            <div class="params-grid">
+              <div class="field-group">
+                <label for="consumption-input">Consumo en ruta (L/100 km)</label>
+                <input
+                  type="number"
+                  id="consumption-input"
+                  name="consumption"
+                  min="1"
+                  max="40"
+                  step="0.1"
+                  value="5.8"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="fuel-price-input" id="fuel-price-label">Precio (ARS/L)</label>
+                <input
+                  type="number"
+                  id="fuel-price-input"
+                  name="fuelPrice"
+                  min="100"
+                  step="1"
+                  value="2049"
+                  required
+                />
+              </div>
             </div>
-            <div class="field-group">
-              <label for="fuel-price-input" id="fuel-price-label">Precio (ARS/L)</label>
-              <input
-                type="number"
-                id="fuel-price-input"
-                name="fuelPrice"
-                min="100"
-                step="1"
-                value="2049"
-                required
-              />
-            </div>
-          </div>
+          </details>
         </div>
 
         <button type="submit" id="calculate-btn" class="btn-primary">
@@ -268,8 +290,17 @@
 
       <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
 
+      <div id="loading-skeleton" class="loading-skeleton" hidden aria-hidden="true">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
       <div id="empty-state" class="empty-state">
         <p>Ingresá tu <strong>origen</strong> y <strong>destino</strong> para comparar hasta 3 rutas alternativas ordenadas por costo total.</p>
+        <div class="quick-routes" aria-label="Rutas sugeridas">
+          <button type="button" class="quick-route-chip" data-origin="Buenos Aires, CABA" data-dest="Córdoba, Argentina">CABA &rarr; Córdoba</button>
+          <button type="button" class="quick-route-chip" data-origin="Rosario, Santa Fe" data-dest="Mendoza, Argentina">Rosario &rarr; Mendoza</button>
+        </div>
       </div>
 
       <section id="results-section" class="results-section" hidden aria-label="Resultados de rutas">

@@ -46,16 +46,69 @@ export async function fetchFuelPrices() {
 }
 
 /**
+ * Normaliza abreviaturas comunes en búsquedas de localidades argentinas (Postel's Law).
+ * @param {string} rawQuery
+ * @returns {string}
+ */
+export function normalizePlaceQuery(rawQuery) {
+  const cleaned = rawQuery.trim().replace(/\s+/g, " ");
+  return cleaned
+    .replace(/\bC\.?A\.?B\.?A\.?\b/gi, "Ciudad Autónoma de Buenos Aires")
+    .replace(/\bBs\.?\s*As\.?\b/gi, "Buenos Aires");
+}
+
+/**
+ * Obtiene sugerencias de localidades en Argentina usando Nominatim (OSM).
+ * @param {string} query
+ * @param {AbortSignal} [signal]
+ * @returns {Promise<Array<{lat: number, lon: number, displayName: string, shortName: string}>>}
+ */
+export async function suggestPlaces(query, signal) {
+  const normalized = normalizePlaceQuery(query);
+  if (normalized.length < 3) return [];
+
+  const params = new URLSearchParams({
+    q: normalized,
+    format: "json",
+    limit: "5",
+    countrycodes: CONFIG_ARGENTINA.paisCodigo,
+    "accept-language": "es",
+  });
+
+  const response = await fetch(`${NOMINATIM_URL}?${params.toString()}`, {
+    headers: { Accept: "application/json" },
+    signal,
+  });
+  if (!response.ok) return [];
+
+  const results = await response.json();
+  if (!Array.isArray(results)) return [];
+
+  return results.map((item) => {
+    const parts = (item.display_name || "").split(",").map((p) => p.trim());
+    const shortName = parts.slice(0, 3).join(", ") || item.display_name;
+    return {
+      lat: Number.parseFloat(item.lat),
+      lon: Number.parseFloat(item.lon),
+      displayName: item.display_name,
+      shortName,
+    };
+  });
+}
+
+/**
  * Geocodifica una dirección o localidad en Argentina usando Nominatim (OSM).
  * @param {string} query Texto de búsqueda (ej. "Rosario, Santa Fe").
  * @returns {Promise<{lat: number, lon: number, displayName: string}>}
  */
 export async function geocodePlace(query) {
+  const normalized = normalizePlaceQuery(query);
   const params = new URLSearchParams({
-    q: query,
+    q: normalized,
     format: "json",
     limit: "1",
     countrycodes: CONFIG_ARGENTINA.paisCodigo,
+    "accept-language": "es",
   });
 
   const response = await fetch(`${NOMINATIM_URL}?${params.toString()}`, {
