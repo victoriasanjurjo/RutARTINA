@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg-app: #ffffff;
   --bg-panel: #ffffff;
   --bg-subtle: #f4f4f5;
@@ -345,6 +345,63 @@ a:focus-visible {
   color: var(--text-secondary);
 }
 
+.quick-guide {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 0.5rem;
+}
+
+.quick-guide h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.guide-step {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.guide-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.guide-step h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.guide-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
 .cta-banner {
   max-width: 1140px;
   margin: 2.5rem auto 3rem;
@@ -390,6 +447,10 @@ a:focus-visible {
 
   .metrics-strip {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .guide-steps {
+    grid-template-columns: 1fr;
   }
 }
 

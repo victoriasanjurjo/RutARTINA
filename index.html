@@ -1,284 +1,447 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RutARTINA — Calculadora de Rutas, Combustible y Peajes</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <!-- Leaflet CSS -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  />
-  <link rel="stylesheet" href="./src/css/styles.css" />
-</head>
-<body>
-  <section id="landing-page" class="landing-page" aria-label="Bienvenida a RutARTINA">
-    <nav class="landing-nav">
-      <div class="landing-nav-inner">
-        <a href="#landing-page" class="landing-logo">
-          <img src="https://flagcdn.com/ar.svg" alt="" width="28" height="20" />
-          <span>Rut<span class="logo-accent">ARTINA</span></span>
-        </a>
-        <div class="landing-nav-links">
-          <button type="button" class="btn-cta-primary js-open-app">Abrir Calculadora &rarr;</button>
-        </div>
-      </div>
-    </nav>
-
-    <header class="hero-section">
-      <div class="hero-content">
-        <span class="hero-badge">Cartografía Oficial IGN · Datos Energía en vivo</span>
-        <h1>Sabé exactamente cuánto sale <span>salir a la ruta</span> en Argentina.</h1>
-        <p class="hero-subtitle">
-          Calculá rutas alternativas entre cualquier punto del país, elegí entre 97 modelos reales de autos y motos y compará el gasto total en combustible y peajes al instante.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn-cta-primary js-open-app">Calcular mi viaje ahora</button>
-        </div>
-      </div>
-
-      <aside class="hero-preview-card" aria-label="Vista previa interactiva de cálculo">
-        <div class="preview-header">
-          <span class="preview-route">Buenos Aires &rarr; Córdoba Capital <span class="mono">(695 km)</span></span>
-          <div class="preview-toggle" role="group" aria-label="Simular tipo de vehículo">
-            <button type="button" class="toggle-btn is-active" data-mode="auto">Auto</button>
-            <button type="button" class="toggle-btn" data-mode="moto">Moto</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RutARTINA — Calculadora de Rutas, Combustible y Peajes</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./src/css/styles.css" />
+  </head>
+  <body>
+    <section
+      id="landing-page"
+      class="landing-page"
+      aria-label="Bienvenida a RutARTINA"
+    >
+      <nav class="landing-nav">
+        <div class="landing-nav-inner">
+          <a href="#landing-page" class="landing-logo">
+            <img
+              src="https://flagcdn.com/ar.svg"
+              alt=""
+              width="28"
+              height="20"
+            />
+            <span>Rut<span class="logo-accent">ARTINA</span></span>
+          </a>
+          <div class="landing-nav-links">
+            <button type="button" class="btn-cta-primary js-open-app">
+              Abrir Calculadora &rarr;
+            </button>
           </div>
         </div>
-        <div class="preview-vehicle-info">
-          <strong id="preview-model">Fiat Cronos 1.3</strong>
-          <span class="mono" id="preview-consumption">6.4 L/100 km</span>
-        </div>
-        <div class="preview-fuel-tag" id="preview-fuel">Nafta Súper · YPF</div>
-        <div class="preview-total-box">
-          <span>Costo total estimado</span>
-          <strong class="mono" id="preview-total">$ 104.850</strong>
-        </div>
-        <div class="preview-breakdown">
-          <div>
-            <span>Combustible</span>
-            <strong class="mono" id="preview-fuel-cost">$ 91.150 (44.5 L)</strong>
-          </div>
-          <div>
-            <span>Peajes est.</span>
-            <strong class="mono" id="preview-toll-cost">$ 13.700 (100%)</strong>
-          </div>
-        </div>
-      </aside>
-    </header>
+      </nav>
 
-    <section class="metrics-strip" aria-label="Métricas de la plataforma">
-      <div class="metric-item">
-        <strong class="mono">97</strong>
-        <span>Modelos de autos, utilitarios y motos</span>
-      </div>
-      <div class="metric-item">
-        <strong class="mono">5</strong>
-        <span>Tipos de combustible (incluye GNC)</span>
-      </div>
-      <div class="metric-item">
-        <strong class="mono">IGN</strong>
-        <span>Mapa base oficial Argenmap</span>
-      </div>
-      <div class="metric-item">
-        <strong class="mono">100%</strong>
-        <span>Gratis, directo y sin registro</span>
-      </div>
-    </section>
-
-    <section class="cta-banner">
-      <h2>¿Listo para calcular tu próximo recorrido?</h2>
-      <p>Entrá a la calculadora y conocé el costo real antes de encender el motor.</p>
-      <button type="button" class="btn-cta-primary js-open-app">Abrir Calculadora &rarr;</button>
-    </section>
-
-    <footer class="landing-footer">
-      <p>RutARTINA · Desarrollado por Victoria Sanjurjo</p>
-      <p>Datos cartográficos: IGN (Argenmap) &amp; OSM · Precios: datos.energia.gob.ar</p>
-      <p>
-        <a href="./terminos.html" style="color: var(--accent);">Términos y Condiciones</a> ·
-        <a href="./privacidad.html" style="color: var(--accent);">Política de Privacidad</a>
-      </p>
-    </footer>
-  </section>
-
-  <div id="app-shell" class="app-shell" hidden>
-    <nav class="mobile-view-tabs" aria-label="Cambiar vista en móvil">
-      <button type="button" class="mobile-tab is-active" data-view="sidebar">Planificar</button>
-      <button type="button" class="mobile-tab" data-view="map">Mapa</button>
-    </nav>
-
-    <aside class="sidebar" aria-label="Panel de planificación de ruta">
-      <header class="app-header">
-        <button type="button" id="back-to-landing" class="btn-back" aria-label="Volver a la página de inicio">
-          &larr; Volver
-        </button>
-        <div class="brand">
-          <img src="./assets/icono.svg" alt="" class="brand-icon" width="32" height="32" />
-          <div>
-            <h1>RutARTINA</h1>
-            <p class="subtitle">Rutas, combustible y peajes en Argentina</p>
+      <header class="hero-section">
+        <div class="hero-content">
+          <span class="hero-badge"
+            >Cartografía Oficial IGN · Datos Energía en vivo</span
+          >
+          <h1>
+            Sabé exactamente cuánto sale <span>salir a la ruta</span> en
+            Argentina.
+          </h1>
+          <p class="hero-subtitle">
+            Calculá rutas alternativas entre cualquier punto del país, elegí
+            entre 97 modelos reales de autos y motos y compará el gasto total en
+            combustible y peajes al instante.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-cta-primary js-open-app">
+              Calcular mi viaje ahora
+            </button>
           </div>
         </div>
+
+        <aside
+          class="hero-preview-card"
+          aria-label="Vista previa interactiva de cálculo"
+        >
+          <div class="preview-header">
+            <span class="preview-route"
+              >Buenos Aires &rarr; Córdoba Capital
+              <span class="mono">(695 km)</span></span
+            >
+            <div
+              class="preview-toggle"
+              role="group"
+              aria-label="Simular tipo de vehículo"
+            >
+              <button
+                type="button"
+                class="toggle-btn is-active"
+                data-mode="auto"
+              >
+                Auto
+              </button>
+              <button type="button" class="toggle-btn" data-mode="moto">
+                Moto
+              </button>
+            </div>
+          </div>
+          <div class="preview-vehicle-info">
+            <strong id="preview-model">Fiat Cronos 1.3</strong>
+            <span class="mono" id="preview-consumption">6.4 L/100 km</span>
+          </div>
+          <div class="preview-fuel-tag" id="preview-fuel">
+            Nafta Súper · YPF
+          </div>
+          <div class="preview-total-box">
+            <span>Costo total estimado</span>
+            <strong class="mono" id="preview-total">$ 104.850</strong>
+          </div>
+          <div class="preview-breakdown">
+            <div>
+              <span>Combustible</span>
+              <strong class="mono" id="preview-fuel-cost"
+                >$ 91.150 (44.5 L)</strong
+              >
+            </div>
+            <div>
+              <span>Peajes est.</span>
+              <strong class="mono" id="preview-toll-cost"
+                >$ 13.700 (100%)</strong
+              >
+            </div>
+          </div>
+        </aside>
       </header>
 
-      <form id="route-form" class="route-form" novalidate>
-        <div class="form-section">
-          <span class="form-section-title">1. Recorrido</span>
-          <div class="route-inputs-wrapper">
-            <div class="field-group autocomplete-group">
-              <label for="origin-input">Origen</label>
+      <section class="metrics-strip" aria-label="Métricas de la plataforma">
+        <div class="metric-item">
+          <strong class="mono">97</strong>
+          <span>Modelos de autos, utilitarios y motos</span>
+        </div>
+        <div class="metric-item">
+          <strong class="mono">5</strong>
+          <span>Tipos de combustible (incluye GNC)</span>
+        </div>
+        <div class="metric-item">
+          <strong class="mono">IGN</strong>
+          <span>Mapa base oficial Argenmap</span>
+        </div>
+        <div class="metric-item">
+          <strong class="mono">100%</strong>
+          <span>Gratis, directo y sin registro</span>
+        </div>
+      </section>
+
+      <section class="quick-guide" aria-label="Guía rápida de uso">
+        <h2>Calculá tu viaje en 3 pasos</h2>
+        <div class="guide-steps">
+          <article class="guide-step">
+            <span class="guide-step-num mono">01</span>
+            <h3>Cargá origen y destino</h3>
+            <p>Escribí las ciudades o localidades de partida y llegada dentro de Argentina.</p>
+          </article>
+          <article class="guide-step">
+            <span class="guide-step-num mono">02</span>
+            <h3>Elegí vehículo y combustible</h3>
+            <p>Seleccioná tu auto o moto y el surtidor; si querés, ajustá consumo o precio.</p>
+          </article>
+          <article class="guide-step">
+            <span class="guide-step-num mono">03</span>
+            <h3>Compará las rutas</h3>
+            <p>Revisá las alternativas en el mapa y elegí la opción más conveniente por costo total.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <h2>¿Listo para calcular tu próximo recorrido?</h2>
+        <p>
+          Entrá a la calculadora y conocé el costo real antes de encender el
+          motor.
+        </p>
+        <button type="button" class="btn-cta-primary js-open-app">
+          Abrir Calculadora &rarr;
+        </button>
+      </section>
+
+      <footer class="landing-footer">
+        <p>RutARTINA · Desarrollado por Victoria Sanjurjo</p>
+        <p>
+          Datos cartográficos: IGN (Argenmap) &amp; OSM · Precios:
+          datos.energia.gob.ar
+        </p>
+        <p>
+          <a href="./terminos.html" style="color: var(--accent)"
+            >Términos y Condiciones</a
+          >
+          ·
+          <a href="./privacidad.html" style="color: var(--accent)"
+            >Política de Privacidad</a
+          >
+        </p>
+      </footer>
+    </section>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <nav class="mobile-view-tabs" aria-label="Cambiar vista en móvil">
+        <button type="button" class="mobile-tab is-active" data-view="sidebar">
+          Planificar
+        </button>
+        <button type="button" class="mobile-tab" data-view="map">Mapa</button>
+      </nav>
+
+      <aside class="sidebar" aria-label="Panel de planificación de ruta">
+        <header class="app-header">
+          <button
+            type="button"
+            id="back-to-landing"
+            class="btn-back"
+            aria-label="Volver a la página de inicio"
+          >
+            &larr; Volver
+          </button>
+          <div class="brand">
+            <img
+              src="./assets/icono.svg"
+              alt=""
+              class="brand-icon"
+              width="32"
+              height="32"
+            />
+            <div>
+              <h1>RutARTINA</h1>
+              <p class="subtitle">Rutas, combustible y peajes en Argentina</p>
+            </div>
+          </div>
+        </header>
+
+        <form id="route-form" class="route-form" novalidate>
+          <div class="form-section">
+            <span class="form-section-title">1. Recorrido</span>
+            <div class="route-inputs-wrapper">
+              <div class="field-group autocomplete-group">
+                <label for="origin-input">Origen</label>
+                <input
+                  type="text"
+                  id="origin-input"
+                  name="origin"
+                  placeholder="Ej: Buenos Aires, CABA"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="origin-suggestions"
+                  required
+                />
+                <ul
+                  id="origin-suggestions"
+                  class="suggestions-list"
+                  role="listbox"
+                  hidden
+                ></ul>
+              </div>
+
+              <button
+                type="button"
+                id="swap-route-btn"
+                class="btn-swap"
+                aria-label="Intercambiar origen y destino"
+                title="Intercambiar origen y destino"
+              >
+                &#8645;
+              </button>
+
+              <div class="field-group autocomplete-group">
+                <label for="destination-input">Destino</label>
+                <input
+                  type="text"
+                  id="destination-input"
+                  name="destination"
+                  placeholder="Ej: Córdoba, Argentina"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="destination-suggestions"
+                  required
+                />
+                <ul
+                  id="destination-suggestions"
+                  class="suggestions-list"
+                  role="listbox"
+                  hidden
+                ></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="form-section-title">2. Vehículo y combustible</span>
+              <div
+                class="vehicle-type-filter"
+                role="group"
+                aria-label="Filtrar tipo de vehículo"
+              >
+                <button
+                  type="button"
+                  class="filter-chip is-active"
+                  data-vehicle-type="all"
+                >
+                  Todos
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-vehicle-type="auto"
+                >
+                  Auto
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-vehicle-type="moto"
+                >
+                  Moto
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="vehicle-search">Marca y modelo (auto o moto)</label>
               <input
                 type="text"
-                id="origin-input"
-                name="origin"
-                placeholder="Ej: Buenos Aires, CABA"
+                id="vehicle-search"
+                name="vehicle"
+                list="vehicles-datalist"
+                placeholder="Ej: Fiat Cronos, Honda Wave 110S..."
                 autocomplete="off"
-                aria-autocomplete="list"
-                aria-controls="origin-suggestions"
-                required
               />
-              <ul id="origin-suggestions" class="suggestions-list" role="listbox" hidden></ul>
+              <datalist id="vehicles-datalist"></datalist>
+              <small id="vehicle-hint" class="field-hint"></small>
             </div>
 
+            <div class="field-group">
+              <div class="label-with-badge">
+                <label for="fuel-select">Combustible y petrolera</label>
+                <span id="fuel-source-badge" class="source-badge"
+                  >Tarifa local</span
+                >
+              </div>
+              <select id="fuel-select" name="fuel"></select>
+            </div>
+
+            <details class="advanced-params">
+              <summary class="advanced-summary">
+                <span>Ajustar consumo o precio</span>
+                <span id="params-preview" class="mono params-preview"
+                  >5.8 L/100 km · $2049/L</span
+                >
+              </summary>
+              <div class="params-grid">
+                <div class="field-group">
+                  <label for="consumption-input"
+                    >Consumo en ruta (L/100 km)</label
+                  >
+                  <input
+                    type="number"
+                    id="consumption-input"
+                    name="consumption"
+                    min="1"
+                    max="40"
+                    step="0.1"
+                    value="5.8"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="fuel-price-input" id="fuel-price-label"
+                    >Precio (ARS/L)</label
+                  >
+                  <input
+                    type="number"
+                    id="fuel-price-input"
+                    name="fuelPrice"
+                    min="100"
+                    step="1"
+                    value="2049"
+                    required
+                  />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <button type="submit" id="calculate-btn" class="btn-primary">
+            Calcular mejor ruta y costos
+          </button>
+        </form>
+
+        <div
+          id="status-message"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div
+          id="loading-skeleton"
+          class="loading-skeleton"
+          hidden
+          aria-hidden="true"
+        >
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p>
+            Ingresá tu <strong>origen</strong> y <strong>destino</strong> para
+            comparar hasta 3 rutas alternativas ordenadas por costo total.
+          </p>
+          <div class="quick-routes" aria-label="Rutas sugeridas">
             <button
               type="button"
-              id="swap-route-btn"
-              class="btn-swap"
-              aria-label="Intercambiar origen y destino"
-              title="Intercambiar origen y destino"
+              class="quick-route-chip"
+              data-origin="Buenos Aires, CABA"
+              data-dest="Córdoba, Argentina"
             >
-              &#8645;
+              CABA &rarr; Córdoba
             </button>
-
-            <div class="field-group autocomplete-group">
-              <label for="destination-input">Destino</label>
-              <input
-                type="text"
-                id="destination-input"
-                name="destination"
-                placeholder="Ej: Córdoba, Argentina"
-                autocomplete="off"
-                aria-autocomplete="list"
-                aria-controls="destination-suggestions"
-                required
-              />
-              <ul id="destination-suggestions" class="suggestions-list" role="listbox" hidden></ul>
-            </div>
+            <button
+              type="button"
+              class="quick-route-chip"
+              data-origin="Rosario, Santa Fe"
+              data-dest="Mendoza, Argentina"
+            >
+              Rosario &rarr; Mendoza
+            </button>
           </div>
         </div>
 
-        <div class="form-section">
-          <div class="form-section-header">
-            <span class="form-section-title">2. Vehículo y combustible</span>
-            <div class="vehicle-type-filter" role="group" aria-label="Filtrar tipo de vehículo">
-              <button type="button" class="filter-chip is-active" data-vehicle-type="all">Todos</button>
-              <button type="button" class="filter-chip" data-vehicle-type="auto">Auto</button>
-              <button type="button" class="filter-chip" data-vehicle-type="moto">Moto</button>
-            </div>
+        <section
+          id="results-section"
+          class="results-section"
+          hidden
+          aria-label="Resultados de rutas"
+        >
+          <div class="results-header">
+            <h2>Rutas encontradas</h2>
+            <button type="button" id="copy-summary-btn" class="btn-secondary">
+              Copiar resumen
+            </button>
           </div>
-          <div class="field-group">
-            <label for="vehicle-search">Marca y modelo (auto o moto)</label>
-            <input
-              type="text"
-              id="vehicle-search"
-              name="vehicle"
-              list="vehicles-datalist"
-              placeholder="Ej: Fiat Cronos, Honda Wave 110S..."
-              autocomplete="off"
-            />
-            <datalist id="vehicles-datalist"></datalist>
-            <small id="vehicle-hint" class="field-hint"></small>
-          </div>
+          <div id="routes-list" class="routes-list"></div>
+        </section>
+      </aside>
 
-          <div class="field-group">
-            <div class="label-with-badge">
-              <label for="fuel-select">Combustible y petrolera</label>
-              <span id="fuel-source-badge" class="source-badge">Tarifa local</span>
-            </div>
-            <select id="fuel-select" name="fuel"></select>
-          </div>
+      <main class="map-container" aria-label="Mapa interactivo de rutas">
+        <div id="map"></div>
+      </main>
+    </div>
 
-          <details class="advanced-params">
-            <summary class="advanced-summary">
-              <span>Ajustar consumo o precio</span>
-              <span id="params-preview" class="mono params-preview">5.8 L/100 km · $2049/L</span>
-            </summary>
-            <div class="params-grid">
-              <div class="field-group">
-                <label for="consumption-input">Consumo en ruta (L/100 km)</label>
-                <input
-                  type="number"
-                  id="consumption-input"
-                  name="consumption"
-                  min="1"
-                  max="40"
-                  step="0.1"
-                  value="5.8"
-                  required
-                />
-              </div>
-              <div class="field-group">
-                <label for="fuel-price-input" id="fuel-price-label">Precio (ARS/L)</label>
-                <input
-                  type="number"
-                  id="fuel-price-input"
-                  name="fuelPrice"
-                  min="100"
-                  step="1"
-                  value="2049"
-                  required
-                />
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <button type="submit" id="calculate-btn" class="btn-primary">
-          Calcular mejor ruta y costos
-        </button>
-      </form>
-
-      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
-
-      <div id="loading-skeleton" class="loading-skeleton" hidden aria-hidden="true">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </div>
-
-      <div id="empty-state" class="empty-state">
-        <p>Ingresá tu <strong>origen</strong> y <strong>destino</strong> para comparar hasta 3 rutas alternativas ordenadas por costo total.</p>
-        <div class="quick-routes" aria-label="Rutas sugeridas">
-          <button type="button" class="quick-route-chip" data-origin="Buenos Aires, CABA" data-dest="Córdoba, Argentina">CABA &rarr; Córdoba</button>
-          <button type="button" class="quick-route-chip" data-origin="Rosario, Santa Fe" data-dest="Mendoza, Argentina">Rosario &rarr; Mendoza</button>
-        </div>
-      </div>
-
-      <section id="results-section" class="results-section" hidden aria-label="Resultados de rutas">
-        <div class="results-header">
-          <h2>Rutas encontradas</h2>
-          <button type="button" id="copy-summary-btn" class="btn-secondary">
-            Copiar resumen
-          </button>
-        </div>
-        <div id="routes-list" class="routes-list"></div>
-      </section>
-    </aside>
-
-    <main class="map-container" aria-label="Mapa interactivo de rutas">
-      <div id="map"></div>
-    </main>
-  </div>
-
-  <!-- Leaflet JS -->
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-  ></script>
-  <script type="module" src="./src/js/app.js"></script>
-</body>
+    <!-- Leaflet JS -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="./src/js/app.js"></script>
+  </body>
 </html>
