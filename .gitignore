@@ -3,7 +3,27 @@
 .DS_Store
 Thumbs.db
 
-# Dependencias o builds locales si se agregan a futuro
+# Dependencias, entornos y builds locales
 node_modules/
 dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secretos y variables de entorno
 .env
+.env.*
+
+# Configuración local de editor
+.vscode/
+
+# Archivos internos que no se publican en el repositorio público
+agents/
+docs/
+tests/
+*.db
+*.sqlite
+*.sqlite3
+config/build_vehiculos_db.py
