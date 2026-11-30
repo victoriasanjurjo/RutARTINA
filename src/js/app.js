@@ -8,8 +8,7 @@ const appShell = document.getElementById("app-shell");
 const form = document.getElementById("route-form");
 const originInput = document.getElementById("origin-input");
 const destinationInput = document.getElementById("destination-input");
-const vehicleSearch = document.getElementById("vehicle-search");
-const vehiclesDatalist = document.getElementById("vehicles-datalist");
+const vehicleSelect = document.getElementById("vehicle-select");
 const vehicleHint = document.getElementById("vehicle-hint");
 const fuelSelect = document.getElementById("fuel-select");
 const fuelPriceLabel = document.getElementById("fuel-price-label");
@@ -211,56 +210,91 @@ function initLandingInteractions() {
 
 initLandingInteractions();
 
+let activeFuels = CONFIG_ARGENTINA.combustibles;
+let activeVehicleFilter = "all";
 let selectedVehicle = VEHICULOS_ARGENTINA.find((v) => v.etiqueta === "Fiat Cronos") || VEHICULOS_ARGENTINA[0];
 
-// Poblar datalist de autocompletado desde config/vehiculos.js (generado desde SQLite)
-function populateVehicleDatalist(filterType = "all") {
-  vehiclesDatalist.innerHTML = "";
+// Poblar selector de vehículos desde config/vehiculos.js (generado desde SQLite)
+function renderVehicleOptions(filterType = "all") {
+  activeVehicleFilter = filterType;
   const filtered =
     filterType === "all"
       ? VEHICULOS_ARGENTINA
       : VEHICULOS_ARGENTINA.filter((v) => v.tipo === filterType);
 
+  vehicleSelect.innerHTML = "";
   filtered.forEach((veh) => {
     const option = document.createElement("option");
-    option.value = veh.etiqueta;
-    option.label = `${veh.tipo === "moto" ? "Moto" : "Auto"} · ${veh.consumoRuta} L/100 km`;
-    vehiclesDatalist.appendChild(option);
+    option.value = String(veh.id);
+    const tipoLabel = veh.tipo === "moto" ? "Moto" : "Auto";
+    option.textContent = `${veh.etiqueta} — ${tipoLabel} (${veh.consumoRuta.toFixed(1)} L/100 km)`;
+    vehicleSelect.appendChild(option);
   });
+
+  const customOption = document.createElement("option");
+  customOption.value = "custom";
+  customOption.textContent = "Modelo personalizado — Ajustar consumo manual";
+  vehicleSelect.appendChild(customOption);
+
+  // Si el vehículo actual pertenece al catálogo filtrado se mantiene; si no, se selecciona el primero del catálogo
+  const stillVisible = selectedVehicle && filtered.some((v) => v.id === selectedVehicle.id);
+  if (stillVisible) {
+    vehicleSelect.value = String(selectedVehicle.id);
+  } else if (filtered.length > 0) {
+    vehicleSelect.value = String(filtered[0].id);
+  } else {
+    vehicleSelect.value = "custom";
+  }
+
+  updateVehicleSelection();
 }
 
-function initVehicleSearch() {
-  populateVehicleDatalist("all");
-  vehicleSearch.value = selectedVehicle.etiqueta;
-  updateVehicleFromSearch();
+function initVehicleSelector() {
+  renderVehicleOptions("all");
 
   vehicleFilterChips.forEach((chip) => {
     chip.addEventListener("click", () => {
       vehicleFilterChips.forEach((c) => c.classList.toggle("is-active", c === chip));
-      populateVehicleDatalist(chip.dataset.vehicleType || "all");
+      renderVehicleOptions(chip.dataset.vehicleType || "all");
     });
   });
 }
 
-function updateVehicleFromSearch() {
-  const query = vehicleSearch.value.trim().toLowerCase();
-  const match = VEHICULOS_ARGENTINA.find((v) => v.etiqueta.toLowerCase() === query);
-  if (match) {
-    selectedVehicle = match;
-    consumptionInput.value = match.consumoRuta.toFixed(1);
-    const tipoLabel = match.tipo === "moto" ? "Motocicleta" : "Auto / Pick-up";
-    const peajeLabel = match.factorPeaje < 1 ? "Peaje 50%" : "Peaje 100%";
-    vehicleHint.textContent = `${tipoLabel} · ${peajeLabel}`;
+function updateVehicleSelection() {
+  const val = vehicleSelect.value;
+  if (val === "custom") {
+    const isMoto = activeVehicleFilter === "moto";
+    const factorPeaje = isMoto ? 0.5 : 1.0;
+    selectedVehicle = {
+      id: "custom",
+      tipo: isMoto ? "moto" : "auto",
+      etiqueta: "Personalizado",
+      factorPeaje,
+    };
+    const peajeLabel = factorPeaje < 1 ? "Peaje 50%" : "Peaje 100%";
+    vehicleHint.textContent = `Modelo personalizado · ${peajeLabel} · Ajusta el consumo manualmente`;
   } else {
-    vehicleHint.textContent = "Modelo personalizado · Ajusta el consumo manualmente";
+    const match = VEHICULOS_ARGENTINA.find((v) => String(v.id) === val);
+    if (match) {
+      selectedVehicle = match;
+      consumptionInput.value = match.consumoRuta.toFixed(1);
+      const tipoLabel = match.tipo === "moto" ? "Motocicleta" : "Auto / Pick-up";
+      const peajeLabel = match.factorPeaje < 1 ? "Peaje 50%" : "Peaje 100%";
+      vehicleHint.textContent = `${tipoLabel} · ${peajeLabel}`;
+    }
+  }
+
+  if (paramsPreview && fuelSelect?.value) {
+    const cons = Number.parseFloat(consumptionInput.value);
+    const price = Number.parseFloat(fuelPriceInput.value);
+    const selectedFuel = activeFuels.find((c) => c.id === fuelSelect.value);
+    const unit = selectedFuel?.unidad || "L";
+    paramsPreview.textContent = `${Number.isNaN(cons) ? "-" : cons.toFixed(1)} L/100 km · $${Number.isNaN(price) ? "-" : Math.round(price)}/${unit}`;
   }
 }
 
-vehicleSearch.addEventListener("input", updateVehicleFromSearch);
-vehicleSearch.addEventListener("change", updateVehicleFromSearch);
-initVehicleSearch();
-
-let activeFuels = CONFIG_ARGENTINA.combustibles;
+vehicleSelect.addEventListener("change", updateVehicleSelection);
+initVehicleSelector();
 
 function renderFuelOptions(fuels) {
   activeFuels = fuels;
@@ -375,7 +409,7 @@ if (copySummaryBtn) {
     if (!route) return;
     const summary = [
       `RutARTINA — ${originInput.value.trim()} → ${destinationInput.value.trim()}`,
-      `Vehículo: ${vehicleSearch.value.trim() || "Personalizado"} (${consumptionInput.value} L/100 km)`,
+      `Vehículo: ${selectedVehicle?.etiqueta || "Personalizado"} (${consumptionInput.value} L/100 km)`,
       `Distancia: ${route.distanceKm.toFixed(1)} km · Tiempo: ${formatDuration(route.durationMinutes)}`,
       `Combustible: ${formatCurrency(route.fuelCost)} (${route.liters.toFixed(1)} L)`,
       `Peajes est.: ${formatCurrency(route.tollCost)}`,
